@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prime tips carousel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Inter:wght@500;600&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+  /* "Prime Tips" carousel series, 1080 x 1350 per slide. ?post=bedbugs|cockroach|camelspider&s=1..n
+     Research (30 Nov 2026): hook slide, one idea per slide, short text, CTA slide; myth vs fact works for service brands;
+     clean typography-led design stands out from recycled templates. One-second rule: each slide reads at a glance. */
+  :root { --navy: #0E1A35; --bone: #EFECE5; --green: #16A34A; --green-l: #22C55E; --orange: #FF7A00; --muted: #5b6478; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { -webkit-font-smoothing: antialiased; font-family: 'Bricolage Grotesque', sans-serif; background: var(--bone); }
+  .s { position: relative; overflow: hidden; width: 1080px; height: 1350px; padding: 60px 64px; display: flex; flex-direction: column; background: var(--bone); color: var(--navy); }
+  .s::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .1; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .s.dark { background: var(--navy); color: #fff; }
+  .s.dark::after { mix-blend-mode: screen; opacity: .06; }
+  .mono { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .16em; font-size: 17px; color: var(--muted); }
+  .dark .mono { color: #aeb8cc; }
+  .hd { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  .hd img { height: 48px; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; }
+  .chip.series { background: var(--navy); color: #fff; }
+  .chip.myth { background: var(--orange); color: var(--navy); font-size: 26px; padding: 16px 26px; }
+  .chip.fact { background: var(--green-l); color: var(--navy); font-size: 26px; padding: 16px 26px; }
+  .photo { margin-top: 36px; border-radius: 28px; overflow: hidden; height: 640px; flex-shrink: 0; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  h1 { font-family: 'Bricolage Grotesque'; font-weight: 700; letter-spacing: -.018em; line-height: 1; }
+  h1 em { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; letter-spacing: -.02em; color: var(--green); font-size: 1.1em; }
+  .dark h1 em { color: var(--green-l); }
+  .cover h1 { margin-top: 30px; font-size: 92px; }
+  .ft { margin-top: auto; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; padding-top: 24px; }
+  .dots { display: flex; gap: 8px; }
+  .dots i { width: 34px; height: 6px; border-radius: 3px; background: rgba(14,26,53,.15); }
+  .dark .dots i { background: rgba(255,255,255,.18); }
+  .dots i.on { background: var(--green); }
+  .swipe { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 20px; letter-spacing: .12em; text-transform: uppercase; }
+  /* tip slide: giant number on top, text anchored to the bottom */
+  .num { margin-top: 30px; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 500px; line-height: .8; letter-spacing: -.06em; color: var(--green); }
+  .txt { margin-top: auto; position: relative; z-index: 1; }
+  .tip h1, .claim h1 { font-size: 116px; }
+  .tip .photo.tagged ~ .txt h1 { font-size: 96px; }
+  .tip .photo.tagged ~ .txt .body { font-size: 34px; margin-top: 20px; }
+  .tip .body, .claim .body { font-size: 40px; }
+  .body { margin-top: 30px; font-size: 36px; line-height: 1.38; font-weight: 400; letter-spacing: 0; color: #3a4459; max-width: 900px; }
+  .dark .body { color: #c9d2e3; }
+  .body b { color: var(--navy); font-weight: 600; }
+  .dark .body b { color: #fff; }
+  /* tip with a photo: number cut into the bottom-left corner of the photo card */
+  .tip .photo.tagged { position: relative; height: 700px; margin-top: 36px; }
+  .photo .tag { position: absolute; left: -2px; bottom: -2px; background: var(--bone); padding: 22px 30px 0 0; border-top-right-radius: 32px;
+    font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 150px; line-height: .78; letter-spacing: -.05em; color: var(--green); }
+  /* SIGN slide (field-guide style, Behance 2026: full-bleed photo, type on the image, annotation circle + arrow + mono label) */
+  .s.full { padding: 0; background: #000; color: #fff; }
+  .s.full::after { mix-blend-mode: overlay; opacity: .08; }
+  .full > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .full .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,30,.55) 0%, rgba(8,14,30,0) 18%, rgba(8,14,30,0) 52%, rgba(8,14,30,.78) 74%, rgba(8,14,30,.94) 100%); }
+  .full .hd { position: absolute; top: 60px; left: 64px; right: 64px; }
+  .full .hd .mono, .full .ft .swipe { color: #fff; }
+  .full .ann { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; }
+  .full .lbl { position: absolute; z-index: 2; background: #fff; color: var(--navy); font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 20px; letter-spacing: .08em; text-transform: uppercase; padding: 12px 16px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.25); white-space: nowrap; }
+  .full .btm { position: absolute; left: 64px; right: 64px; bottom: 128px; z-index: 2; }
+  .full .kick { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 20px; letter-spacing: .16em; text-transform: uppercase; color: var(--green-l); }
+  .full h1 { margin-top: 16px; font-size: 110px; color: #fff; }
+  .full h1 em { color: var(--green-l); }
+  .full .body { margin-top: 18px; font-size: 34px; color: #dfe5f0; max-width: 880px; }
+  .full .body b { color: #fff; }
+  .full .ft { position: absolute; left: 64px; right: 64px; bottom: 60px; }
+  .full .dots i { background: rgba(255,255,255,.3); } .full .dots i.on { background: var(--green-l); }
+  .full.coverfull h1 { font-size: 100px; }
+  /* TYPE COVER: solid colour + one giant outlined word as the visual (rotates with photo covers in the grid) */
+  .s.typecover.navy { background: var(--navy); color: #fff; --bc: var(--orange); }
+  .s.typecover.green { background: var(--green); color: var(--navy); --bc: var(--navy); }
+  .s.typecover::after { mix-blend-mode: overlay; opacity: .1; }
+  .tc-big { margin-top: 70px; font-family: "Bricolage Grotesque"; font-weight: 800; line-height: .8; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 5px var(--bc); white-space: nowrap; }
+  .typecover h1 { font-size: 124px; }
+  .typecover.green h1 em { color: #fff; }
+  .typecover .body { margin-top: 24px; font-size: 36px; }
+  .typecover.navy .body { color: #c9d2e3; }
+  .typecover.navy .dots i { background: rgba(255,255,255,.2); } .typecover.navy .dots i.on { background: var(--green-l); }
+  .typecover .ft { margin-top: 56px; }
+  .typecover.green .body { color: rgba(14,26,53,.8); }
+  .typecover.green .mono, .typecover.green .swipe { color: var(--navy); }
+  .typecover.green .dots i { background: rgba(14,26,53,.25); } .typecover.green .dots i.on { background: var(--navy); }
+  .typecover .tag { display: inline-block; margin-bottom: 26px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 20px; letter-spacing: .14em; text-transform: uppercase; padding: 12px 18px; border-radius: 999px; }
+  .typecover.navy .tag { background: var(--orange); color: var(--navy); }
+  .typecover.green .tag { background: var(--navy); color: #fff; }
+  /* myth / fact: the word itself is the visual */
+  .big { margin-top: 40px; font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 380px; line-height: .8; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 4px var(--c); }
+  .big.myth { --c: var(--orange); } .big.fact { --c: var(--green-l); }
+  /* split slide: text + photo */
+  .split .photo { height: 560px; margin-top: 44px; }
+  .split h1 { margin-top: 56px; font-size: 92px; }
+  .split .body { margin-top: 26px; font-size: 32px; }
+  .claim .q { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-size: 1.2em; color: var(--orange); }
+  /* cta: WhatsApp chat on top, message at the bottom */
+  .cta h1 { font-size: 86px; }
+  .cta .txt { padding-top: 40px; }
+  .cta .body { margin-top: 20px; font-size: 30px; }
+  .chat { margin-top: 36px; display: flex; flex-direction: column; gap: 18px; }
+  .bub { max-width: 640px; padding: 18px 22px; border-radius: 24px; font-size: 26px; line-height: 1.3; font-weight: 400; }
+  .bub.me { align-self: flex-end; background: #fff; color: var(--navy); border-bottom-right-radius: 8px; }
+  .bub.me img { display: block; width: 320px; height: 190px; object-fit: cover; border-radius: 14px; margin-bottom: 12px; }
+  .bub.us { background: var(--green); color: #fff; border-bottom-left-radius: 8px; }
+  .bub small { display: block; margin-top: 8px; font-size: 18px; opacity: .65; text-align: right; }
+  .pill { margin-top: 30px; display: inline-flex; align-items: center; gap: 16px; background: var(--green-l); color: var(--navy); border-radius: 999px; padding: 26px 40px; font-weight: 700; font-size: 38px; width: fit-content; }
+  .pill svg { width: 40px; height: 40px; }
+  .trust { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .trust span { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .1em; font-size: 17px; padding: 12px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); color: #dfe5f0; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const WA = '<svg viewBox="0 0 24 24" fill="#0E1A35"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>';
+const J = '../public/assets/img/jobs/';
+const CTA_TRUST = ['Dubai Municipality approved', 'Open 24/7', 'All Dubai'];
+
+const POSTS = {
+  bedbugs: { series: 'Prime Tips · Bed bugs', ask: 'Hi, is this a bed bug? Found it on the mattress.', askImg: J + 'bed-bug-treatment-dubai-signs.webp', askPos: '70% 50%', slides: [
+    { t: 'coverfull', img: 'assets/bb-suitcase.webp', ann: { arrows: ['M790 340 Q800 400 745 455'], labels: [{ x: 600, y: 280, t: 'They travel in suitcases' }] }, h: 'Back from a trip?<br><em>Check for these 5 signs.</em>' },
+    { t: 'sign', n: '01', img: 'assets/bb-bites.webp', ann: { shapes: [{ cx: 560, cy: 684, rx: 100, ry: 180, rot: 34 }], arrows: ['M760 400 Q790 470 680 520'], labels: [{ x: 640, y: 330, t: '3 bites · in a row' }] }, h: 'Bites in a line', b: 'Itchy bites in a row or a group of three,<br><b>after you sleep.</b>' },
+    { t: 'sign', n: '02', img: 'assets/bb-spots.webp', ann: { shapes: [{ cx: 515, cy: 625, rx: 240, ry: 90, rot: -10 }], arrows: ['M240 440 Q230 520 330 560'], labels: [{ x: 110, y: 370, t: 'Rusty spots · on the seam' }] }, h: 'Rusty spots', b: 'Tiny rusty spots on the <b>mattress seams</b> and sheets.' },
+    { t: 'sign', n: '03', img: 'assets/bb-skins.webp', ann: { shapes: [{ cx: 748, cy: 441, rx: 120, ry: 130, rot: 0 }, { cx: 468, cy: 743, rx: 125, ry: 135, rot: 0 }], arrows: ['M300 390 Q300 520 350 640'], labels: [{ x: 110, y: 320, t: 'Empty skins · no bug inside' }] }, h: 'Pale shed skins', b: 'Empty light brown skins in seams,<br><b>headboards and furniture joints.</b>' },
+    { t: 'sign', n: '04', img: 'assets/bb-bug.webp', ann: { arrows: ['M250 270 Q250 300 285 335', 'M900 280 Q900 320 905 360'], labels: [{ x: 130, y: 205, t: 'Bed bug · 5 mm' }, { x: 790, y: 215, t: 'Apple seed' }] }, h: 'A flat brown bug', b: 'Same size as an <b>apple seed.</b> Hides in the daytime.' },
+    { t: 'tip', dark: true, n: '05', h: 'A musty smell', b: 'A sweet, musty smell in the bedroom when there are <b>a lot of them.</b>' },
+    { t: 'cta', h: 'Found one?<br><em>Don\'t spray it.</em>', b: 'Spraying pushes them into other rooms. Send us a photo and we\'ll tell you what it is.' },
+  ]},
+  cockroach: { series: 'Myth vs fact · Cockroaches', ask: 'Hi, cockroaches under the sink again. How much for a 1-bedroom?', slides: [
+    { t: 'typecover', theme: 'navy', big: 'Myth', bigSize: 400, tag: 'Myth vs fact · Cockroaches', h: '<span class="q">“Spraying gets rid<br>of cockroaches.”</span>', b: 'Swipe for the fact.' },
+    { t: 'claim', dark: true, chip: 'fact', h: 'Spray only kills<br>the ones <em>you see.</em>', b: 'The rest go deeper into the walls, and in towers, <b>next door.</b> A week later they\'re back.' },
+    { t: 'sign', k: 'What works', img: J + 'cockroach-control-dubai-intro.webp', pos: '60% 50%', ann: { arrows: ['M330 330 Q360 400 470 420'], labels: [{ x: 120, y: 270, t: 'Gel in the hinges and cracks' }] }, h: 'Gel bait,<br><em>not spray.</em>', b: 'In hinges, cracks and behind appliances. They eat it, take it back to the nest and <b>pass it on.</b>' },
+    { t: 'cta', h: 'No smell.<br><em>Stay at home.</em>', b: 'Studio or 1-bedroom from AED 179. Send us a photo on WhatsApp for a price.' },
+  ]},
+  towers: { series: 'Prime Tips · Towers', ask: "Hi, we're in Marina. The flat is spotless but cockroaches keep coming. Why?", askImg: 'assets/tower-kitchen.webp', askPos: '50% 60%', slides: [
+    { t: 'coverfull', img: 'assets/tower-kitchen.webp', trail: ['M250 720 C450 700 700 430 1090 420'], h: 'Spotless flat.<br><em>Still cockroaches?</em>', b: "It isn't your cleaning. Swipe to follow the trail." },
+    { t: 'sign', k: 'Route 01 of 03', img: 'assets/tower-drain.webp', trail: ['M-10 420 C220 420 400 560 553 655 C700 560 880 420 1090 420'], ann: { shapes: [{ cx: 553, cy: 655, rx: 265, ry: 205, rot: 0 }], arrows: ['M780 300 Q790 380 730 470'], labels: [{ x: 640, y: 240, t: 'Shared drains' }] }, h: 'Shared drains', b: 'Every flat in the tower is <b>connected by the same pipes.</b>' },
+    { t: 'sign', k: 'Route 02 of 03', img: 'assets/tower-pipegap.webp', trail: ['M-10 420 C200 420 380 600 500 683 C640 600 860 420 1090 420'], ann: { shapes: [{ cx: 500, cy: 690, rx: 75, ry: 100, rot: 0 }], arrows: ['M660 865 Q620 800 560 745'], labels: [{ x: 560, y: 865, t: 'Gap around the pipe' }] }, h: 'Gaps around pipes', b: 'Under the sink, <b>straight through to next door.</b>' },
+    { t: 'sign', k: 'Route 03 of 03', img: 'assets/tower-chute.webp', trail: ['M-10 420 C200 420 450 620 698 640 C820 560 940 420 1090 420'], ann: { arrows: ['M650 300 Q660 350 665 390'], labels: [{ x: 520, y: 240, t: 'Garbage chute' }] }, h: 'Garbage chutes', b: 'One chute, <b>every floor,</b> food all day.' },
+    { t: 'sign', k: 'What works', trail: ['M-10 420 C240 420 420 470 545 560'], ann: { cross: { x: 620, y: 630 }, labels: [{ x: 700, y: 600, t: 'Route blocked' }] }, h: 'We treat the routes,<br><em>not just your flat.</em>', b: 'Gel bait and drain treatments that are safe in towers. We can also work with your building on the common areas.' },
+    { t: 'cta', h: 'Live in<br><em>a tower?</em>', b: 'Send us a photo on WhatsApp. Studio or 1-bedroom from AED 179.' },
+  ]},
+  rats: { series: 'Prime Tips · Rats', ask: 'Hi, scratching in the ceiling every night. Found these in the pantry.', askImg: 'assets/rat-droppings.webp', askPos: '45% 70%', slides: [
+    { t: 'typecover', theme: 'green', big: '03:00', bigSize: 330, bigLs: '-.02em', tag: 'Prime Tips · Rats', h: 'Scratching<br><em>in the ceiling?</em>', b: '3 signs of rats to check tonight.' },
+    { t: 'sign', k: 'Sign 01 of 03', img: 'assets/rat-droppings.webp', ann: { shapes: [{ cx: 500, cy: 855, rx: 220, ry: 135, rot: 0 }], arrows: ['M330 470 Q440 560 560 625', 'M790 755 Q790 810 730 840'], labels: [{ x: 110, y: 410, t: 'Chewed packet' }, { x: 690, y: 700, t: '12 mm · pointed ends' }] }, h: 'Droppings', b: 'In cupboards, store rooms and <b>along the walls.</b>' },
+    { t: 'sign', k: 'Sign 02 of 03', img: 'assets/rat-cable.webp', ann: { shapes: [{ cx: 690, cy: 635, rx: 215, ry: 85, rot: -3 }], arrows: ['M330 360 Q430 460 540 580'], labels: [{ x: 110, y: 300, t: 'Chewed cable · fire risk' }] }, h: 'Chewed cables', b: 'Hidden in the false ceiling, <b>where you never look.</b>' },
+    { t: 'sign', k: 'Sign 03 of 03', img: 'assets/rat-rubmarks.webp', ann: { shapes: [{ cx: 478, cy: 800, rx: 440, ry: 66, rot: -7 }], arrows: ['M560 560 Q590 640 545 715'], labels: [{ x: 420, y: 495, t: 'Greasy rub marks' }] }, h: 'Dark smears', b: 'Along walls and pipes, <b>on the same route every night.</b>' },
+    { t: 'claim', dark: true, chip: 'fact', h: 'Traps inside,<br><em>not poison.</em>', b: 'A rat that dies in the false ceiling <b>smells for weeks.</b> Outside we use locked bait stations and seal the gaps.' },
+    { t: 'cta', h: 'Heard it<br><em>tonight?</em>', b: 'Send us a photo of what you found. We find where they get in and close it.' },
+  ]},
+  mosquito: { series: 'Prime Tips · Mosquitoes', ask: 'Hi, lots of mosquitoes in the garden since the rain. Can you help?', slides: [
+    { t: 'coverfull', img: 'assets/mos-cover.webp', h: 'Rain today.<br><em>Mosquitoes next week.</em>', b: '4 spots to check after it rains.' },
+    { t: 'sign', k: 'Spot 01 of 04', img: 'assets/mos-saucer.webp', ann: { shapes: [{ cx: 520, cy: 680, rx: 330, ry: 112, rot: 0 }], arrows: ['M190 470 Q170 560 230 620'], labels: [{ x: 70, y: 400, t: 'Rainwater in the saucer' }] }, h: 'Plant saucers', b: 'One saucer holds <b>hundreds of eggs.</b> Tip it out.' },
+    { t: 'sign', k: 'Spot 02 of 04', img: 'assets/mos-poolcover.webp', ann: { shapes: [{ cx: 560, cy: 598, rx: 485, ry: 118, rot: 0 }], arrows: ['M560 330 Q585 400 560 465'], labels: [{ x: 410, y: 262, t: 'Water on the cover' }] }, h: 'Pool and BBQ covers', b: 'Water sits in the folds for days. <b>Sweep it off.</b>' },
+    { t: 'sign', k: 'Spot 03 of 04', img: 'assets/mos-acdrip.webp', ann: { shapes: [{ cx: 610, cy: 600, rx: 95, ry: 110, rot: 0 }], arrows: ['M300 520 Q380 610 505 610'], labels: [{ x: 90, y: 450, t: 'AC drip · every day' }] }, h: 'AC drips', b: 'A puddle that <b>never dries,</b> even with no rain.' },
+    { t: 'sign', k: 'Spot 04 of 04', img: 'assets/mos-drain.webp', ann: { shapes: [{ cx: 525, cy: 760, rx: 300, ry: 140, rot: -6 }], arrows: ['M760 520 Q760 580 700 625'], labels: [{ x: 640, y: 450, t: 'Blocked drain' }] }, h: 'Blocked drains', b: 'Clear the leaves so the water <b>can run away.</b>' },
+    { t: 'tip', dark: true, n: '7', h: 'Days from egg<br>to biting adult.', b: "That is all it takes in Dubai's warmth. Empty the water <b>within a few days</b> and they never make it." },
+    { t: 'cta', h: 'Still getting<br><em>bitten?</em>', b: "We treat the water that can't be emptied and the shady spots where they rest." },
+  ]},
+  camelspider: { series: 'Myth or fact · Camel spiders', ask: 'Hi, found this by our garage door. What is it?', askImg: J + 'camel-spider-control-dubai-signs.webp', askPos: '50% 55%', slides: [
+    { t: 'coverfull', img: 'assets/camel-doorstep.webp', ann: { shapes: [{ cx: 610, cy: 528, rx: 125, ry: 72, rot: 0 }], arrows: ['M800 400 Q810 450 735 495'], labels: [{ x: 640, y: 340, t: 'Camel spider · 8 cm' }] }, h: 'Do camel spiders<br><em>chase you?</em>', b: 'Myth or fact. Swipe for the answer.' },
+    { t: 'claim', dark: true, chip: 'myth', h: 'They\'re chasing<br><em>your shadow.</em>', b: 'Camel spiders run towards shade. If you stand between them and the shadow, <b>it looks like a chase.</b>' },
+    { t: 'tip', dark: true, n: '0%', h: 'Zero venom.<br>But they bite.', b: 'Their jaws can give a <b>painful bite,</b> so never pick one up.' },
+    { t: 'cta', h: 'Seeing them<br><em>by the garage?</em>', b: 'We treat the perimeter, close the gaps they use and check for scorpions at the same time.' },
+  ]},
+};
+
+const q = new URLSearchParams(location.search);
+const post = POSTS[q.get('post') || 'bedbugs'];
+const i = +(q.get('s') || 1) - 1;
+const sl = post.slides[i], n = post.slides.length;
+const dots = `<div class="dots">${post.slides.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>`;
+const dark = sl.dark || sl.t === 'cta';
+const logo = dark ? 'assets/logo-on-dark.png' : 'assets/logo-on-light.png';
+const hd = `<div class="hd"><img src="${logo}" alt="Prime Pest Control"><span class="mono">${i + 1} / ${n}</span></div>`;
+const ft = (txt) => `<div class="ft">${dots}<span class="swipe">${txt}</span></div>`;
+const chip = (c) => c ? `<div><span class="chip ${c}">${c}</span></div>` : '';
+let html = '';
+if (sl.t === 'cover') {
+  html = `${hd}<div class="photo"><img src="${sl.img}" style="object-position:${sl.pos}"></div>
+    <div style="margin-top:34px">${sl.chip ? `<span class="chip ${sl.chip}">${sl.chip}</span>` : `<span class="chip series">${post.series}</span>`}</div>
+    <h1>${sl.h}</h1>${ft('Swipe →')}`;
+} else if (sl.t === 'sign' || sl.t === 'coverfull') {
+  const A = sl.ann || {};
+  const shapes = (A.shapes || []).map(e => `<ellipse cx="${e.cx}" cy="${e.cy}" rx="${e.rx}" ry="${e.ry}" transform="rotate(${e.rot || 0} ${e.cx} ${e.cy})" fill="none" stroke="#fff" stroke-width="4"/>`).join('');
+  const arrows = (A.arrows || []).map(d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ah)"/>`).join('');
+  // seamless trail: a green dotted path that leaves each slide on the right at y=420 and enters the next on the left at y=420
+  const trail = (sl.trail || []).map(d => `<path d="${d}" fill="none" stroke="#22C55E" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 22" style="filter:drop-shadow(0 0 6px rgba(34,197,94,.7))"/>`).join('');
+  const cross = A.cross ? `<g stroke="#FF7A00" stroke-width="16" stroke-linecap="round"><path d="M${A.cross.x - 55} ${A.cross.y - 55} L${A.cross.x + 55} ${A.cross.y + 55}"/><path d="M${A.cross.x + 55} ${A.cross.y - 55} L${A.cross.x - 55} ${A.cross.y + 55}"/></g>` : '';
+  const svg = `<svg class="ann" viewBox="0 0 1080 1350"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker></defs>${trail}${shapes}${arrows}${cross}</svg>`;
+  const lbls = (A.labels || []).map(l => `<span class="lbl" style="left:${l.x}px;top:${l.y}px">${l.t}</span>`).join('');
+  const hdW = `<div class="hd"><img src="assets/logo-all-white.png" alt="Prime Pest Control"><span class="mono">${i + 1} / ${n}</span></div>`;
+  const kick = sl.chip ? `<span class="chip ${sl.chip}">${sl.chip}</span>` : sl.k ? `<div class="kick">${sl.k}</div>` : sl.t === 'coverfull' ? `<span class="chip series" style="background:#fff;color:var(--navy)">${post.series}</span>` : `<div class="kick">Sign ${sl.n} of 05</div>`;
+  const bg = sl.img ? `<img class="bg" src="${sl.img}" style="object-position:${sl.pos || '50% 50%'}"><div class="shade"></div>` : '<div class="shade" style="background:var(--navy)"></div>';
+  html = `${bg}${svg}${lbls}${hdW}
+    <div class="btm">${kick}<h1>${sl.h}</h1>${sl.b ? `<p class="body">${sl.b}</p>` : ''}</div>${ft('Swipe →')}`;
+} else if (sl.t === 'typecover') {
+  const lg = sl.theme === 'green' ? 'assets/logo-all-white.png' : 'assets/logo-on-dark.png';
+  html = `<div class="hd"><img src="${lg}" alt="Prime Pest Control"><span class="mono">${i + 1} / ${n}</span></div>
+    <div class="tc-big" style="font-size:${sl.bigSize || 380}px;${sl.bigLs ? `letter-spacing:${sl.bigLs}` : ""}">${sl.big}</div>
+    <div class="txt"><span class="tag">${sl.tag}</span><h1>${sl.h}</h1>${sl.b ? `<p class="body">${sl.b}</p>` : ''}</div>${ft('Swipe →')}`;
+} else if (sl.t === 'tip') {
+  html = `${hd}<div class="num">${sl.n}</div><div class="txt"><h1>${sl.h}</h1><p class="body">${sl.b}</p></div>${ft(i + 1 < n ? 'Swipe →' : '')}`;
+} else if (sl.t === 'claim') {
+  html = `${hd}<div class="big ${sl.chip}">${sl.chip}</div><div class="txt"><h1>${sl.h}</h1><p class="body">${sl.b}</p></div>${ft('Swipe →')}`;
+} else if (sl.t === 'split') {
+  html = `${hd}<div class="photo"><img src="${sl.img}" style="object-position:${sl.pos}"></div><h1>${sl.h}</h1><p class="body">${sl.b}</p>${ft('Swipe →')}`;
+} else if (sl.t === 'cta') {
+  const cover = post.askImg || post.slides[0].img;
+  html = `${hd}<div class="chat">
+      <div class="bub me"><img src="${cover}" style="object-position:${post.askPos || post.slides[0].pos}">${post.ask}<small>9:41 pm ✓✓</small></div>
+      <div class="bub us">Thanks! We'll tell you what it is and the price in a few minutes.<small>9:42 pm</small></div>
+    </div>
+    <div class="txt"><h1>${sl.h}</h1><p class="body">${sl.b}</p>
+    <div class="pill">${WA}WhatsApp 055 304 5256</div>
+    <div class="trust">${CTA_TRUST.map(t => `<span>${t}</span>`).join('')}</div></div>${ft('Save for later')}`;
+}
+document.getElementById('root').innerHTML = `<div class="s ${sl.t} ${sl.theme || ""} ${dark ? "dark" : ""} ${sl.t === "sign" || sl.t === "coverfull" ? "full" : ""}">${html}</div>`;
+</script>
+</body>
+</html>

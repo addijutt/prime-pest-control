@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>National Day family of families</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Inter:wght@500;600&family=Instrument+Serif:ital@1&family=Noto+Kufi+Arabic:wght@600;700&display=block" rel="stylesheet">
+<style>
+  /* 55th Eid Al Etihad (2 Dec 2026). Official theme: the UAE as a "family of families" (Year of Family),
+     identity inspired by a family photo album and traditional Emirati homes.
+     Idea: 55 Emirati arched doors, one per year, some lit in the flag colours. Feed 1080x1350, story 1080x1920. */
+  :root { --navy: #0E1A35; --sand: #EFE7DA; --red: #EF3340; --green: #009739; --ink: #0E1A35; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { -webkit-font-smoothing: antialiased; font-family: 'Inter', sans-serif; color: var(--ink); background: var(--sand); }
+  .post { position: relative; overflow: hidden; width: var(--w); height: var(--h); padding: 64px; display: flex; flex-direction: column; background: var(--sand); }
+  .post::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .12; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .top img { height: 58px; }
+  .mono { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .16em; font-size: 17px; color: #5b6478; }
+  .doors { margin-top: 52px; display: grid; grid-template-columns: repeat(11, 1fr); gap: 16px 14px; }
+  .doors svg { width: 100%; height: auto; display: block; }
+  .msg { margin-top: auto; padding-top: 40px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  h1 { font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 104px; line-height: .92; letter-spacing: -.045em; }
+  h1 em { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; letter-spacing: -.02em; color: var(--green); font-size: 1.12em; }
+  .ar { font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 54px; line-height: 1.2; direction: rtl; text-align: right; padding-bottom: 8px; }
+  .sub { margin-top: 28px; padding-top: 26px; border-top: 1.5px solid rgba(14,26,53,.18); font-size: 28px; line-height: 1.4; color: #3a4459; font-weight: 500; }
+  .sub b { color: var(--ink); font-weight: 600; }
+  .foot { margin-top: 44px; display: flex; justify-content: space-between; align-items: center; }
+  .flag { display: flex; width: 200px; height: 22px; border-radius: 3px; overflow: hidden; }
+  .flag .r { width: 26%; background: var(--red); } .flag .s { flex: 1; display: flex; flex-direction: column; }
+  .flag .s i { flex: 1; } .flag .g { background: var(--green); } .flag .w { background: #fff; } .flag .k { background: #000; }
+  .story { padding-top: 250px; padding-bottom: 360px; }
+  .story .doors { margin-top: 44px; }
+</style>
+</head>
+<body>
+<div class="post" id="post">
+  <div class="top"><img src="assets/logo-on-light.png" alt="Prime Pest Control"><span class="mono">55th Eid Al Etihad · 2 Dec</span></div>
+  <div class="doors" id="doors"></div>
+  <div class="msg">
+    <div class="head"><h1>A family of<br><em>families.</em></h1><div class="ar">عيد الاتحاد 55</div></div>
+    <p class="sub">55 years, one home for all of us.<br><b>Eid Al Etihad Mubarak</b> to every family in the UAE.</p>
+  </div>
+  <div class="foot">
+    <div class="flag"><span class="r"></span><span class="s"><i class="g"></i><i class="w"></i><i class="k"></i></span></div>
+    <span class="mono">Prime Pest Control · Dubai</span>
+  </div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const w = +(q.get('w') || 1080), h = +(q.get('h') || 1350);
+  const p = document.getElementById('post');
+  p.style.setProperty('--w', w + 'px'); p.style.setProperty('--h', h + 'px');
+  if (h >= 1800) p.classList.add('story');
+
+  // 55 arched doors (traditional Emirati house doors), a few "lit" in the flag colours
+  const lit = { 3: 'red', 9: 'green', 14: 'black', 19: 'green', 24: 'red', 27: 'flag', 31: 'black', 36: 'green', 41: 'red', 45: 'black', 50: 'green', 53: 'red' };
+  const col = { red: '#EF3340', green: '#009739', black: '#0B0B0B' };
+  const ink = '#0E1A35';
+  let html = '';
+  for (let i = 0; i < 55; i++) {
+    const k = lit[i];
+    // door: arch top, two leaves, studs, ring handles
+    const shape = 'M6 136 V46 A34 34 0 0 1 74 46 V136 Z';
+    let fill = 'none', stroke = ink, inner = ink;
+    let defs = '';
+    if (k === 'flag') {
+      defs = `<defs><clipPath id="c${i}"><path d="${shape}"/></clipPath></defs>`;
+    } else if (k) { fill = col[k]; stroke = col[k]; inner = 'rgba(255,255,255,.55)'; }
+    const body = k === 'flag'
+      ? `<g clip-path="url(#c${i})"><rect x="0" y="0" width="22" height="140" fill="#EF3340"/><rect x="22" y="0" width="58" height="62" fill="#009739"/><rect x="22" y="62" width="58" height="37" fill="#fff"/><rect x="22" y="99" width="58" height="41" fill="#0B0B0B"/></g><path d="${shape}" fill="none" stroke="${ink}" stroke-width="3"/>`
+      : `<path d="${shape}" fill="${fill}" stroke="${stroke}" stroke-width="3"/>`;
+    const lineC = k === 'flag' ? 'rgba(14,26,53,.6)' : inner;
+    html += `<svg viewBox="0 0 80 140">${defs}${body}
+      <path d="M40 18 V136" stroke="${lineC}" stroke-width="2"/>
+      <path d="M16 50 A24 24 0 0 1 64 50" fill="none" stroke="${lineC}" stroke-width="2"/>
+      <circle cx="33" cy="88" r="3.2" fill="none" stroke="${lineC}" stroke-width="2"/><circle cx="47" cy="88" r="3.2" fill="none" stroke="${lineC}" stroke-width="2"/>
+      ${[66, 110].map(y => [16, 26, 54, 64].map(x => `<circle cx="${x}" cy="${y}" r="1.8" fill="${lineC}"/>`).join('')).join('')}
+    </svg>`;
+  }
+  document.getElementById('doors').innerHTML = html;
+</script>
+</body>
+</html>

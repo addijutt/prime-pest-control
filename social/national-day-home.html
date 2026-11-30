@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>National Day home</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=Inter:wght@500;600&family=Instrument+Serif:ital@1&family=Noto+Kufi+Arabic:wght@600;700&display=block" rel="stylesheet">
+<style>
+  /* 55th Eid Al Etihad (2 Dec 2026). One photo (modern Dubai villa flying the UAE flag, ChatGPT, assets/nd-villa.png)
+     + one line: "From our family to every home in the UAE." Feed 1080x1350, story 1080x1920. */
+  :root { --navy: #0E1A35; --green: #22C55E; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { -webkit-font-smoothing: antialiased; font-family: 'Bricolage Grotesque', sans-serif; color: #fff; background: #3f62b8; }
+  .post { position: relative; overflow: hidden; width: var(--w); height: var(--h); padding: 60px; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, #3c5fb6 0%, #5a7bc8 100%); }
+  .post > img.bg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+  /* soft shade only where text sits: top for the headline, bottom for the line and logo */
+  .post .shade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(14,26,53,.35) 0%, rgba(14,26,53,0) 30%, rgba(14,26,53,0) 66%, rgba(14,26,53,.72) 86%, rgba(14,26,53,.92) 100%); }
+  .top, .head, .bottom { position: relative; z-index: 1; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .top img { height: 56px; }
+  .mono { font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .16em; font-size: 17px; color: rgba(255,255,255,.85); }
+  .head { margin-top: 64px; text-align: center; text-shadow: 0 2px 30px rgba(14,26,53,.25); }
+  .ar { font-family: 'Noto Kufi Arabic'; font-weight: 700; font-size: 46px; line-height: 1.2; direction: rtl; }
+  h1 { margin-top: 10px; font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 112px; line-height: .98; letter-spacing: -.018em; }
+  h1 em { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; letter-spacing: -.02em; font-size: 1.14em; }
+  .bottom { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
+  .bottom p { font-size: 36px; line-height: 1.25; font-weight: 500; letter-spacing: 0; max-width: 760px; text-shadow: 0 2px 20px rgba(14,26,53,.5); }
+  .flag { display: flex; width: 150px; height: 18px; border-radius: 3px; overflow: hidden; flex-shrink: 0; margin-bottom: 10px; }
+  .flag .r { width: 26%; background: #EF3340; } .flag .s { flex: 1; display: flex; flex-direction: column; }
+  .flag .s i { flex: 1; } .flag .g { background: #009739; } .flag .w { background: #fff; } .flag .k { background: #000; }
+  .story { padding-top: 250px; padding-bottom: 360px; }
+  .story .shade { background: linear-gradient(180deg, rgba(14,26,53,.35) 0%, rgba(14,26,53,0) 25%, rgba(14,26,53,0) 55%, rgba(14,26,53,.9) 80%, rgba(14,26,53,.95) 100%); }
+  .story > img.bg { height: 82%; bottom: 18%; object-position: 50% 100%; }
+</style>
+</head>
+<body>
+<div class="post" id="post">
+  <img class="bg" src="assets/nd-villa.png" alt="">
+  <div class="shade"></div>
+  <div class="top"><img src="assets/logo-all-white.png" alt="Prime Pest Control"><span class="mono">2 December 2026</span></div>
+  <div class="head">
+    <div class="ar">عيد الاتحاد</div>
+    <h1>Eid Al Etihad <em>Mubarak.</em></h1>
+  </div>
+  <div class="bottom">
+    <p>From our family<br>to every home in the UAE.</p>
+    <div class="flag"><span class="r"></span><span class="s"><i class="g"></i><i class="w"></i><i class="k"></i></span></div>
+  </div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const w = +(q.get('w') || 1080), h = +(q.get('h') || 1350);
+  const p = document.getElementById('post');
+  p.style.setProperty('--w', w + 'px'); p.style.setProperty('--h', h + 'px');
+  if (h >= 1800) p.classList.add('story');
+</script>
+</body>
+</html>
