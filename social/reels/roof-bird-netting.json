@@ -1,0 +1,24 @@
+{
+  "title": "Villa roof bird netting, before and after (real job)",
+  "folder": "C:/Users/SHAAH/Desktop/PPC/job-data",
+  "overlay": "social/reel-style-reveal.html",
+  "tag": "Real job · Villa roof · Dubai",
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "-3%",
+  "music": "still",
+  "fade": 0.35,
+  "scenes": [
+    { "src": "WhatsApp Video 2026-11-24 at 1.06.44 PM.mp4", "in": 22.0, "phase": "before", "label": "Before", "say": "This villa roof in Dubai had become a pigeon colony." },
+    { "src": "WhatsApp Video 2026-11-24 at 1.06.44 PM.mp4", "in": 0.5, "phase": "before", "label": "Before", "say": "Droppings everywhere, around every AC unit," },
+    { "src": "WhatsApp Video 2026-11-24 at 1.06.44 PM.mp4", "in": 9.0, "phase": "before", "label": "Before", "say": "and nests hidden under the roof tiles." },
+    { "src": "WhatsApp Video 2026-11-24 at 1.07.01 PM.mp4", "in": 0.0, "phase": "after", "label": "After", "say": "We cleaned it, and covered the whole roof with bird netting," },
+    { "src": "WhatsApp Video 2026-11-24 at 1.07.01 PM.mp4", "in": 6.0, "phase": "after", "label": "After", "say": "fixed tight along every edge, so they can't get back in." },
+    { "src": "WhatsApp Video 2026-11-24 at 1.07.01 PM.mp4", "in": 26.0, "phase": "after", "label": "After", "say": "The view stays. The pigeons don't." }
+  ],
+  "end": {
+    "headline": "Pigeons on your", "accent": "roof or balcony?",
+    "text": "Send us a photo on WhatsApp. You get the price in minutes.",
+    "chips": ["Roofs & balconies", "Long-term guarantee", "Dubai Municipality approved"],
+    "say": "Pigeons on your roof or balcony? Send us a photo on WhatsApp."
+  }
+}

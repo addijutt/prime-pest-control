@@ -1,0 +1,25 @@
+{
+  "title": "How we work (real jobs)",
+  "folder": "C:/Users/SHAAH/Desktop/PPC/job-data",
+  "chip": "Real jobs · Dubai",
+  "fade": 0.3,
+  "scenes": [
+    { "src": "WhatsApp Video 2026-11-27 at 11.14.30 AM.mp4", "in": 0.0, "dur": 3.4, "caption": ["What lives under", "your drain cover?"], "accent": 1, "voice": "This is what lives under a drain cover." },
+    { "src": "WhatsApp Video 2026-11-29 at 12.11.34 PM (1).mp4", "in": 13.0, "dur": 3.0, "caption": ["We treat", "the source."], "accent": 1, "voice": "We treat it at the source," },
+    { "src": "WhatsApp Video 2026-12-03 at 3.33.00 PM.mp4", "in": 0.0, "dur": 2.8, "caption": ["Right where", "they breed."], "accent": 1, "voice": "right where they breed." },
+    { "src": "WhatsApp Video 2026-12-03 at 3.32.34 PM.mp4", "in": 0.8, "dur": 3.0, "caption": ["A barrier around", "the whole villa."], "accent": 1, "voice": "Outside, a barrier around the whole villa," },
+    { "src": "WhatsApp Video 2026-12-03 at 3.32.46 PM.mp4", "in": 0.2, "dur": 3.0, "caption": ["Green walls", "too."], "accent": 1, "voice": "and even the green wall." },
+    { "src": "WhatsApp Video 2026-11-27 at 11.14.04 AM.mp4", "in": 4.0, "dur": 2.8, "caption": ["Termites,", "found early."], "accent": 1, "voice": "Termite damage, found early." },
+    { "src": "WhatsApp Video 2026-11-28 at 5.11.03 PM.mp4", "in": 1.0, "dur": 3.0, "caption": ["Nests removed,", "safely."], "accent": 1, "voice": "Nests, removed safely." },
+    { "src": "WhatsApp Video 2026-11-24 at 1.06.44 PM.mp4", "in": 22.0, "dur": 3.0, "caption": ["A roof full of", "droppings."], "accent": 1, "voice": "A roof full of pigeon droppings," },
+    { "src": "WhatsApp Video 2026-11-24 at 1.07.01 PM.mp4", "in": 24.5, "dur": 3.4, "caption": ["Netted.", "Birds out."], "accent": 1, "voice": "netted, and the birds are out." }
+  ],
+  "end": {
+    "dur": 5.4,
+    "kicker": "Prime Pest Control",
+    "headline": "Real jobs.", "accent": "Real Dubai homes.",
+    "text": "Send us a photo on WhatsApp. You get the price in minutes.",
+    "chips": ["Homes & villas", "Birds & netting", "Dubai Municipality approved"],
+    "voice": "Real jobs, in real Dubai homes. Send us a photo on WhatsApp."
+  }
+}

@@ -34,15 +34,20 @@
   #afterHead { top:1160px; }
   .label { position:absolute; font:700 34px/1.15 var(--mono); letter-spacing:.04em; color:var(--navy); background:var(--white); padding:14px 20px; border-radius:14px; white-space:nowrap; box-shadow:0 10px 30px rgba(0,0,0,.25); }
   .label small { display:block; font:500 22px/1.2 var(--mono); color:#4b5563; margin-top:4px; letter-spacing:.02em; }
-  #fix { position:absolute; inset:0; background:var(--navy); padding:330px 64px 0; }
-  #fix .big { position:absolute; left:40px; bottom:300px; font:700 360px/0.8 var(--display); letter-spacing:-.03em; color:transparent; -webkit-text-stroke:3px rgba(34,197,94,.5); white-space:nowrap; }
-  .step { display:flex; gap:28px; align-items:baseline; margin-top:44px; }
-  .step b { font:700 40px/1 var(--mono); color:var(--lime); width:84px; flex:none; }
-  .step span { font:700 96px/1 var(--display); letter-spacing:-.018em; }
+  #fix { position:absolute; inset:0; overflow:hidden; }
+  #fix .bg { position:absolute; left:-80px; top:-80px; width:2080px; height:2080px; object-fit:cover; object-position:30% 50%; filter:blur(36px) saturate(.8); }
+  #fix .tint { position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,26,53,.9), rgba(14,26,53,.8) 50%, rgba(14,26,53,.92)); }
+  #fix .inner { position:absolute; left:64px; right:150px; top:250px; bottom:360px; display:flex; flex-direction:column; justify-content:center; }
+  #fix h2 { font:700 112px/1 var(--display); letter-spacing:-.018em; margin:34px 0 40px; }
+  #fix h2 em { font:italic 400 124px/1 var(--serif); color:var(--lime); }
+  .step { display:flex; gap:30px; align-items:flex-start; padding:40px 0; border-top:1.5px solid rgba(255,255,255,.16); }
+  .step b { font:700 34px/1 var(--mono); color:var(--lime); width:64px; flex:none; padding-top:16px; }
+  .step span { font:700 72px/1.04 var(--display); letter-spacing:-.018em; }
+  .step small { display:block; font:400 38px/1.3 var(--display); letter-spacing:0; color:#c9d3e3; margin-top:12px; }
   #end { position:absolute; inset:0; background:var(--navy); padding:330px 64px 0; }
   #end img.logo { height:112px; }
-  #end h2 { font-size:140px; margin-top:150px; }
-  #end h2 em { font:italic 400 160px/1 var(--serif); color:var(--orange); }
+  #end h2 { font-size:124px; margin-top:150px; }
+  #end h2 em { font:italic 400 142px/1 var(--serif); color:var(--orange); }
   #end p { font:400 52px/1.3 var(--display); margin-top:44px; color:#d7deea; max-width:860px; }
   .wa { display:inline-flex; align-items:center; gap:22px; margin-top:56px; background:var(--green); padding:30px 46px; border-radius:999px; font:700 54px/1 var(--display); }
   .wa svg { width:56px; height:56px; }
@@ -50,7 +55,7 @@
   .chips span { font:700 25px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; padding:16px 20px; border-radius:999px; border:1.5px solid rgba(255,255,255,.3); }
   .chips span b { color:var(--lime); }
   #flash { position:absolute; inset:0; background:#fff; opacity:0; }
-  #grain { position:absolute; inset:0; opacity:.09; mix-blend-mode:overlay; pointer-events:none; }
+  #grain { position:absolute; inset:0; opacity:.05; mix-blend-mode:overlay; pointer-events:none; }
 </style>
 </head>
 <body>
@@ -74,11 +79,15 @@
   <div class="chip dark" id="signsChip" style="left:64px;top:250px">Spot the signs <span id="signN">1/3</span></div>
 
   <div id="fix">
-    <div class="chip green" style="position:relative;display:inline-block">The fix</div>
-    <div class="step"><b>01</b><span>Clean and disinfect</span></div>
-    <div class="step"><b>02</b><span>Fine net, ceiling to rail</span></div>
-    <div class="step"><b>03</b><span>Long-term guarantee</span></div>
-    <div class="big">Fixed</div>
+    <img class="bg" src="assets/reel-pigeon-before.jpg" alt="">
+    <div class="tint"></div>
+    <div class="inner">
+      <div><span class="chip green" style="position:relative;display:inline-block">The fix</span></div>
+      <h2>How we <em>fix it.</em></h2>
+      <div class="step"><b>01</b><span>Clean and disinfect<small>Droppings and nest twigs removed</small></span></div>
+      <div class="step"><b>02</b><span>Fine net, ceiling to rail<small>Almost invisible, you keep the view</small></span></div>
+      <div class="step"><b>03</b><span>Long-term guarantee<small>Free repair if birds get back in</small></span></div>
+    </div>
   </div>
 
   <div class="chip dark" id="installChip" style="left:64px;top:250px">Installing the net ···</div>
@@ -149,13 +158,13 @@ function annotate(map, a, t, svg, labels) {
 
 function words(container, t, start, gap) {
   container.querySelectorAll('.word').forEach((w, i) => {
-    const p = prog(t, start + i * gap, .5), b = back(ease(p));
-    w.style.opacity = clamp(p * 2);
-    w.style.transform = `translateY(${(1 - b) * 60}px) scale(${1.25 - .25 * b})`;
+    const p = prog(t, start + i * gap, .6), b = out(p);
+    w.style.opacity = clamp(p * 1.8);
+    w.style.transform = `translateY(${(1 - b) * 36}px) scale(${1.06 - .06 * b})`;
   });
 }
 
-const T = { signs: 3.0, fix: 9.0, install: 12.0, wipe: 13.9, after: 15.0, end: 18.0, total: 21.5 };
+const T = { signs: 3.0, fix: 9.0, install: 12.0, wipe: 13.9, after: 15.0, end: 18.0, total: 23 };
 const HOOK_CAM = [1250, 960, 1.0];
 const SIGNS = [
   { cam: [1450, 1050, 1.25], x: 1560, y: 1080, rx: 190, ry: 70, dx: -200, dy: 230, w: 520, label: 'Droppings on the rail', sub: 'acidic, stains the stone', t: 3.45 },
@@ -169,7 +178,7 @@ const AFTER_ANN = [
 
 function render(t) {
   const svg = [], labels = [];
-  $('turb').setAttribute('seed', String(Math.floor(t * 12) % 50));
+  
 
   // Which photo world are we in?
   const photo = t < T.fix + .7 || (t >= T.install && t < T.end + .8);
@@ -200,10 +209,10 @@ function render(t) {
   const fixOn = t >= T.fix && t < T.install + .6;
   vis($('fix'), fixOn);
   if (fixOn) {
-    const slide = ease(prog(t, T.fix, .65)), leave = ease(prog(t, T.install, .6));
-    $('fix').style.transform = `translateY(${(1 - slide) * 1920 - leave * 1920}px)`;
-    $('fix').querySelectorAll('.step').forEach((s, i) => { const p = back(ease(prog(t, T.fix + .6 + i * .45, .55))); s.style.opacity = clamp(p * 1.5); s.style.transform = `translateX(${(1 - p) * -80}px)`; });
-    $('fix').querySelector('.big').style.transform = `translateX(${-prog(t, T.fix, 3.6) * 200}px)`;
+    $('fix').style.opacity = ease(prog(t, T.fix, .6)) * (1 - ease(prog(t, T.install, .6)));
+    $('fix').querySelector('.bg').style.transform = `scale(${1 + .04 * prog(t, T.fix, 3.6)})`;
+    const parts = [$('fix').querySelector('.inner > div'), $('fix').querySelector('h2'), ...$('fix').querySelectorAll('.step')];
+    parts.forEach((s, i) => { const p = out(prog(t, T.fix + .3 + i * .35, .7)); s.style.opacity = clamp(p * 1.4); s.style.transform = `translateY(${(1 - p) * 30}px)`; });
   }
   // Install: net draws across the opening, then wipe to the after photo
   vis($('installChip'), t >= T.install + .3 && t < T.wipe + .8);
@@ -216,23 +225,23 @@ function render(t) {
     $('after').style.clipPath = `inset(0 ${(1 - wp) * 100}% 0 0)`;
     if (wp > 0 && wp < 1) {
       const [lx] = map(wp * IMG, 0);
-      svg.push(`<rect x="${lx - 5}" y="0" width="10" height="1920" fill="#22C55E"/><rect x="${lx - 40}" y="0" width="80" height="1920" fill="#22C55E" opacity=".18"/>`);
+      svg.push(`<rect x="${lx - 3}" y="0" width="6" height="1920" fill="#22C55E"/><rect x="${lx - 40}" y="0" width="80" height="1920" fill="#22C55E" opacity=".1"/>`);
     }
-  } else { $('after').style.clipPath = 'inset(0 100% 0 0)'; }
-  $('flash').style.opacity = String(t >= T.after - .1 && t < T.after + .5 ? .28 * Math.sin(Math.PI * prog(t, T.after - .1, .6)) : 0);
+  } else { $('after').style.clipPath = t >= T.after ? 'inset(0 0 0 0)' : 'inset(0 100% 0 0)'; }
+  $('flash').style.opacity = '0';
   // After: headline + annotations
-  vis($('afterChip'), t >= T.after && t < T.end); vis($('afterHead'), t >= T.after && t < T.end);
-  if (t >= T.after && t < T.end) {
+  vis($('afterChip'), t >= T.after && t < T.end + .8); vis($('afterHead'), t >= T.after && t < T.end + .8);
+  if (t >= T.after && t < T.end + .8) {
     $('afterChip').style.opacity = ease(prog(t, T.after, .4));
     words($('afterHead'), t, T.after + .35, .6);
-    AFTER_ANN.forEach((a) => annotate(map, a, t, svg, labels));
+    if (map) AFTER_ANN.forEach((a) => annotate(map, a, t, svg, labels));
   }
   // End card
   vis($('end'), t >= T.end);
   if (t >= T.end) {
     const p = ease(prog(t, T.end, .7));
-    $('end').style.transform = `translateY(${(1 - p) * 1920}px)`;
-    [...$('end').children].forEach((c, i) => { const q = back(ease(prog(t, T.end + .45 + i * .22, .55))); c.style.opacity = clamp(q * 1.4); c.style.transform = `translateY(${(1 - q) * 40}px)`; });
+    $('end').style.opacity = p;
+    [...$('end').children].forEach((c, i) => { const q = out(prog(t, T.end + .45 + i * .22, .7)); c.style.opacity = clamp(q * 1.4); c.style.transform = `translateY(${(1 - q) * 40}px)`; });
   }
   $('ann').innerHTML = svg.join('');
   $('labels').innerHTML = labels.join('');

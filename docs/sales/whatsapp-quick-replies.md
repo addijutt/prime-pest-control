@@ -313,3 +313,38 @@ Hi [Name], how is everything after the treatment? Any pests seen since then?
 ```
 
 **/review**: use the messages in `docs/review-messages.md` (send on the day of the job).
+
+---
+
+## 6. Videos of our work (real jobs)
+
+Real job videos build trust faster than any message. Send the right one when a customer asks
+"how do you do it?" or is not sure yet. WhatsApp Business lets you **attach a video to a quick reply**
+(Quick replies → + → tap the paperclip / media icon), so save each message below with its video.
+Use the `reel_voice.mp4` file from `Desktop/Prime-Job-Reels/<folder>`.
+
+**/video** (any pest, attach `01-How-we-work`)
+```
+Here is a short video from our real jobs in Dubai, so you can see how we work 👇
+Which pest is the problem at your place?
+```
+
+**/roachvideo** (cockroaches, attach `02-Cockroach-drains`)
+```
+This is from one of our jobs in a Dubai villa: cockroaches living in the drain chamber, and how we treat them at the source 👇
+Do you see them more in the kitchen or the bathroom?
+```
+
+**/birdvideo** (pigeons, roofs, balconies, attach `03-Roof-bird-netting`)
+```
+Here is a villa roof we netted in Dubai, before and after 👇
+Is the problem on your balcony or your roof? A photo helps me give you the exact price.
+```
+
+**/villavideo** (villas, gardens, ants, scorpions, general pest control, attach `04-Villa-outdoor`)
+```
+This is how we treat the outside of a villa in Dubai: walls and doors, garden beds, the green wall, furniture and every drain 👇
+Is your villa in [area]? Tell me the size (bedrooms) and I will send you the price.
+```
+
+Rule: only send videos of **real** jobs as "our job". The pigeon balcony Reel made with AI pictures is for Instagram only, never "our job".

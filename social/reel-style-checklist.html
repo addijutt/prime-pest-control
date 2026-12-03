@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel overlay: checklist</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>
+  /* Style "checklist": a small list of the areas we treat ticks itself off scene by scene (top left),
+     subtitles reveal word by word as she speaks (spoken words white, the rest faint), end card over the last clip.
+     Transparent overlay, 1080x1920, safe zones top 250 / bottom 360 / right 150. */
+  :root { --navy:#0E1A35; --green:#16A34A; --lime:#22C55E;
+    --display:'Bricolage Grotesque', system-ui, sans-serif; --mono:'JetBrains Mono', ui-monospace, monospace; --serif:'Instrument Serif', Georgia, serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:transparent; width:1080px; height:1920px; overflow:hidden; }
+  body { font-family:var(--display); color:#fff; -webkit-font-smoothing:antialiased; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+  .shade { position:absolute; left:0; right:0; }
+  .shade.top { top:0; height:820px; background:linear-gradient(180deg, rgba(5,10,22,.62), rgba(5,10,22,.25) 60%, rgba(5,10,22,0)); }
+  .shade.bot { bottom:0; height:900px; background:linear-gradient(0deg, rgba(5,10,22,.75), rgba(5,10,22,.3) 60%, rgba(5,10,22,0)); }
+  #head { position:absolute; left:64px; top:256px; font:700 26px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; }
+  #head i { display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--lime); margin-right:14px; vertical-align:2px; }
+  #head small { display:block; font:500 22px/1 var(--mono); color:rgba(255,255,255,.7); margin-top:14px; letter-spacing:.1em; }
+  #list { position:absolute; left:64px; top:360px; list-style:none; }
+  #list li { display:flex; align-items:center; gap:22px; font:700 44px/1 var(--display); letter-spacing:-.01em; margin-bottom:22px; }
+  #list li .dot { width:46px; height:46px; border-radius:50%; border:3px solid rgba(255,255,255,.5); display:grid; place-items:center; flex:none; position:relative; }
+  #list li .dot svg { width:26px; height:26px; }
+  #list li.done .dot { background:var(--green); border-color:var(--green); }
+  #list li.now .dot { border-color:#fff; }
+  #list li.now .dot::after { content:''; position:absolute; inset:9px; border-radius:50%; background:var(--lime); }
+  #sub { position:absolute; left:64px; right:160px; top:1230px; font:700 78px/1.08 var(--display); letter-spacing:-.018em; text-shadow:0 4px 26px rgba(0,0,0,.45); }
+  #sub span { color:rgba(255,255,255,.32); }
+  #sub span.said { color:#fff; }
+  #end { position:absolute; inset:0; opacity:0; }
+  #end .bg { position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,26,53,.78), rgba(14,26,53,.9) 55%, rgba(14,26,53,.96)); }
+  #end .in { position:absolute; left:64px; right:150px; top:330px; }
+  #end img { height:104px; }
+  #end h2 { font:700 120px/1.02 var(--display); letter-spacing:-.018em; margin-top:150px; }
+  #end h2 em { display:block; font:italic 400 132px/1.05 var(--serif); color:var(--lime); }
+  #end p { font:400 48px/1.3 var(--display); margin-top:40px; color:#d7deea; }
+  .wa { display:inline-flex; align-items:center; gap:22px; margin-top:52px; background:var(--green); padding:30px 46px; border-radius:999px; font:700 54px/1 var(--display); }
+  .wa svg { width:56px; height:56px; }
+  .chips { display:flex; flex-wrap:wrap; gap:14px; margin-top:52px; }
+  .chips span { font:700 24px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; padding:16px 20px; border-radius:999px; border:1.5px solid rgba(255,255,255,.35); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="shade top" id="shTop"></div><div class="shade bot" id="shBot"></div>
+  <div id="head"><i></i><span id="headT"></span><small id="headS"></small></div>
+  <ul id="list"></ul>
+  <div id="sub"></div>
+  <div id="end"><div class="bg"></div><div class="in" id="endIn">
+    <img src="assets/logo-on-dark.png" alt="Prime Pest Control">
+    <h2 id="endHead"></h2>
+    <p id="endText"></p>
+    <div class="wa"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>055 304 5256</div>
+    <div class="chips" id="endChips"></div>
+  </div></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const out = (p) => 1 - (1 - p) ** 3;
+const prog = (t, a, d) => clamp((t - a) / d);
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+let S = null, chunks = [], lastChunk = -1, items = [];
+
+// SPEC from make-story-reel.mjs: { tag, scenes:[{start, label}], words, end:{start, kicker, headline, accent, text, chips}, total }
+// A scene with a label adds a checklist item; scenes without a label (intro, closing) add none.
+function setup(spec) {
+  S = spec;
+  $('headT').textContent = spec.end.kicker || ''; $('headS').textContent = spec.tag || '';
+  items = spec.scenes.map((s, i) => ({ ...s, i })).filter((s) => s.label);
+  $('list').innerHTML = items.map((s) => `<li><span class="dot"></span><span>${s.label}</span></li>`).join('');
+  $('endHead').innerHTML = `${spec.end.headline}<em>${spec.end.accent}</em>`;
+  $('endText').textContent = spec.end.text;
+  $('endChips').innerHTML = spec.end.chips.map((c) => `<span>${c}</span>`).join('');
+  const clauses = []; let cur = [];
+  spec.words.filter((w) => w.t < spec.end.start).forEach((w, i, a) => { cur.push(w); if (/[.,?!]$/.test(w.text) || i === a.length - 1) { clauses.push(cur); cur = []; } });
+  clauses.forEach((cl) => { const n = Math.ceil(cl.length / 6), size = Math.ceil(cl.length / n); for (let i = 0; i < cl.length; i += size) chunks.push(cl.slice(i, i + size)); });
+  chunks = chunks.reduce((acc, ch) => { const prev = acc[acc.length - 1]; if (prev && ch.length === 1 && prev.length < 6 && !/[.?!]$/.test(prev[prev.length - 1].text)) prev.push(...ch); else acc.push(ch); return acc; }, []);
+}
+function render(t) {
+  if (!S) return;
+  const endP = out(prog(t, S.end.start, .8)), vis = 1 - endP;
+  ['shTop', 'shBot', 'head', 'list', 'sub'].forEach((id) => { $(id).style.opacity = vis; });
+  $('head').style.opacity = vis * clamp(prog(t, .2, .5));
+  // Checklist: an item appears when its scene starts, ticks when the next scene starts
+  [...$('list').children].forEach((li, k) => {
+    const s = items[k], next = S.scenes[s.i + 1] ? S.scenes[s.i + 1].start : S.end.start;
+    const p = out(prog(t, s.start + .1, .5));
+    li.style.opacity = t < s.start ? 0 : clamp(p * 1.5) * (t >= next ? .62 : 1);
+    li.style.transform = `translateX(${(1 - p) * -24}px)`;
+    const done = t >= next, now = t >= s.start && !done;
+    li.className = done ? 'done' : now ? 'now' : '';
+    li.firstChild.innerHTML = done ? TICK : '';
+    if (done) { const q = out(prog(t, next, .35)); li.firstChild.style.transform = `scale(${.6 + .4 * q})`; } else li.firstChild.style.transform = '';
+  });
+  // Subtitles: words light up as she says them
+  const ci = chunks.findIndex((c, i) => t >= c[0].t - .1 && (i === chunks.length - 1 || t < chunks[i + 1][0].t - .1));
+  const c = chunks[ci];
+  if (c && t < c[c.length - 1].t + c[c.length - 1].d + .9) {
+    if (ci !== lastChunk) { $('sub').innerHTML = c.map((w) => `<span>${w.text}</span>`).join(' '); lastChunk = ci; }
+    [...$('sub').children].forEach((el, k) => el.classList.toggle('said', t >= c[k].t - .02));
+    const p = out(prog(t, c[0].t - .1, .25));
+    $('sub').style.opacity = vis * p; $('sub').style.transform = `translateY(${(1 - p) * 14}px)`;
+  } else { $('sub').style.opacity = 0; }
+  $('end').style.opacity = endP;
+  [...$('endIn').children].forEach((el, k) => { const q = out(prog(t, S.end.start + .35 + k * .18, .7)); el.style.opacity = clamp(q * 1.4); el.style.transform = `translateY(${(1 - q) * 26}px)`; });
+}
+window.setup = setup; window.render = render;
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "title": "Cockroaches in the drains (real job)",
+  "folder": "C:/Users/SHAAH/Desktop/PPC/job-data",
+  "overlay": "social/reel-style-field.html",
+  "tag": "Real job · Villa · Dubai",
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "-2%",
+  "music": "airy",
+  "fade": 0.3,
+  "scenes": [
+    { "src": "WhatsApp Video 2026-11-27 at 11.14.30 AM.mp4", "in": 0.0, "label": "The drain cover", "say": "We lifted one drain cover at a villa in Dubai." },
+    { "src": "WhatsApp Video 2026-11-27 at 11.14.42 AM.mp4", "in": 18.4, "label": "What we found", "say": "And this is what was living under it." },
+    { "src": "WhatsApp Video 2026-11-29 at 12.11.34 PM (1).mp4", "in": 12.5, "label": "Treat the chamber", "say": "So we treated the chamber itself, right where they breed." },
+    { "src": "WhatsApp Video 2026-11-29 at 12.11.34 PM.mp4", "in": 3.0, "label": "Cracks and pipes", "say": "Into every crack and pipe gap," },
+    { "src": "WhatsApp Video 2026-12-03 at 3.32.59 PM.mp4", "in": 0.5, "label": "The cover edges", "say": "then the edges of the cover, where they climb out." },
+    { "src": "WhatsApp Video 2026-12-03 at 3.33.00 PM.mp4", "in": 0.0, "label": "Treated at the source", "say": "Treat the source, and you stop seeing them inside." }
+  ],
+  "end": {
+    "kicker": "Cockroach control · Dubai",
+    "headline": "Cockroaches", "accent": "from the drains?",
+    "text": "Send us a photo on WhatsApp. You get the price in minutes.",
+    "chips": ["Drains & chambers", "Villas & apartments", "Dubai Municipality approved"],
+    "say": "Cockroaches coming up from your drains? Send us a photo on WhatsApp."
+  }
+}

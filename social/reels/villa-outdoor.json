@@ -1,0 +1,27 @@
+{
+  "title": "Villa outdoor pest control (real job)",
+  "folder": "C:/Users/SHAAH/Desktop/PPC/job-data",
+  "overlay": "social/reel-style-checklist.html",
+  "tag": "Real job · Villa · Dubai",
+  "voice": "en-US-AvaMultilingualNeural",
+  "rate": "-2%",
+  "music": "glow",
+  "fade": 0.35,
+  "endOverVideo": true,
+  "scenes": [
+    { "src": "WhatsApp Video 2026-12-03 at 3.32.34 PM.mp4", "in": 0.0, "say": "Most pests walk into a villa from outside." },
+    { "src": "WhatsApp Image 2026-12-01 at 12.51.58 PM.jpeg", "cx": 0.5, "label": "Walls & doors", "say": "So we start with a barrier along every wall and door," },
+    { "src": "WhatsApp Video 2026-12-03 at 3.32.50 PM.mp4", "in": 0.5, "label": "Garden beds", "say": "then the garden beds, where they hide in the shade," },
+    { "src": "WhatsApp Video 2026-12-03 at 3.32.46 PM.mp4", "in": 0.0, "label": "Green wall", "say": "the green wall by the pool," },
+    { "src": "WhatsApp Video 2026-11-25 at 11.45.20 PM (1).mp4", "in": 0.3, "label": "Outdoor furniture", "say": "the outdoor furniture," },
+    { "src": "WhatsApp Video 2026-12-03 at 3.32.56 PM.mp4", "in": 8.0, "label": "Drains", "say": "and every drain around the house." },
+    { "src": "WhatsApp Video 2026-12-01 at 12.52.01 PM.mp4", "in": 0.3, "say": "Kids and pets just stay off the treated areas until they're dry." }
+  ],
+  "end": {
+    "kicker": "Villa outdoor treatment",
+    "headline": "Your villa,", "accent": "inside and out.",
+    "text": "Send us a photo on WhatsApp. You get the price in minutes.",
+    "chips": ["Gardens & pools", "Villas across Dubai", "Dubai Municipality approved"],
+    "say": "Want your villa treated, inside and out? Send us a photo on WhatsApp."
+  }
+}

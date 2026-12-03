@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Reel overlay</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>
+  /* Transparent overlay for real job footage (make-video-reel.mjs lays it over the cut clips).
+     1080x1920, safe zones: top 250 px, bottom 360 px, right 150 px. Calm motion: soft rise and fade only. */
+  :root { --navy:#0E1A35; --green:#16A34A; --lime:#22C55E; --orange:#FF7A00;
+    --display:'Bricolage Grotesque', system-ui, sans-serif; --mono:'JetBrains Mono', ui-monospace, monospace; --serif:'Instrument Serif', Georgia, serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:transparent; width:1080px; height:1920px; overflow:hidden; }
+  body { font-family:var(--display); color:#fff; -webkit-font-smoothing:antialiased; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+  .shadeTop { position:absolute; left:0; right:0; top:0; height:520px; background:linear-gradient(180deg, rgba(14,26,53,.6), rgba(14,26,53,0)); }
+  .shadeBot { position:absolute; left:0; right:0; bottom:0; height:900px; background:linear-gradient(0deg, rgba(14,26,53,.75), rgba(14,26,53,.35) 55%, rgba(14,26,53,0)); }
+  .chip { position:absolute; left:64px; top:250px; font:700 26px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; padding:16px 22px; border-radius:999px; white-space:nowrap; background:rgba(14,26,53,.72); border:1.5px solid rgba(255,255,255,.28); }
+  .chip i { display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--lime); margin-right:14px; vertical-align:2px; }
+  .count { position:absolute; right:150px; top:262px; font:500 24px/1 var(--mono); letter-spacing:.1em; color:rgba(255,255,255,.75); }
+  .cap { position:absolute; left:56px; top:1150px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+  .cap span { font:700 92px/1 var(--display); letter-spacing:-.018em; background:var(--navy); padding:10px 24px 20px; border-radius:16px; }
+  .cap span.acc { background:var(--lime); color:var(--navy); }
+  #end { position:absolute; inset:0; background:var(--navy); padding:330px 64px 0; opacity:0; }
+  #end img { height:112px; }
+  #end h2 { font:700 124px/1 var(--display); letter-spacing:-.018em; margin-top:150px; }
+  #end h2 em { display:block; font:italic 400 132px/1.05 var(--serif); color:var(--lime); }
+  #end p { font:400 50px/1.3 var(--display); margin-top:44px; color:#d7deea; max-width:860px; }
+  .wa { display:inline-flex; align-items:center; gap:22px; margin-top:56px; background:var(--green); padding:30px 46px; border-radius:999px; font:700 54px/1 var(--display); }
+  .wa svg { width:56px; height:56px; }
+  .chips { display:flex; flex-wrap:wrap; gap:16px; margin-top:56px; max-width:880px; }
+  .chips span { font:700 25px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; padding:16px 20px; border-radius:999px; border:1.5px solid rgba(255,255,255,.3); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="shadeTop" id="shadeTop"></div>
+  <div class="shadeBot" id="shadeBot"></div>
+  <div class="chip" id="chip"><i></i><span id="chipText"></span></div>
+  <div class="count" id="count"></div>
+  <div class="cap" id="cap"></div>
+  <div id="end">
+    <img src="assets/logo-on-dark.png" alt="Prime Pest Control">
+    <h2 id="endHead"></h2>
+    <p id="endText"></p>
+    <div class="wa"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>055 304 5256</div>
+    <div class="chips" id="endChips"></div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const out = (p) => 1 - (1 - p) ** 3;
+const prog = (t, a, d) => clamp((t - a) / d);
+let S = null, built = -1;
+
+// SPEC is set by make-video-reel.mjs: { chip, scenes:[{start, dur, caption:[...], accent}], end:{start, dur, headline, accent, text, chips}, total }
+function setup(spec) {
+  S = spec;
+  $('chipText').textContent = spec.chip || '';
+  $('endHead').innerHTML = `${spec.end.headline}<em>${spec.end.accent}</em>`;
+  $('endText').textContent = spec.end.text;
+  $('endChips').innerHTML = spec.end.chips.map((c) => `<span>${c}</span>`).join('');
+}
+function render(t) {
+  if (!S) return;
+  const i = S.scenes.findIndex((s, k) => t >= s.start && (k === S.scenes.length - 1 ? t < S.end.start : t < S.scenes[k + 1].start));
+  const endP = out(prog(t, S.end.start, .7));
+  const vis = 1 - endP;
+  $('chip').style.opacity = clamp(prog(t, .2, .5)) * vis;
+  $('shadeTop').style.opacity = vis; $('shadeBot').style.opacity = vis;
+  $('count').style.opacity = 0;
+  if (i >= 0) {
+    const s = S.scenes[i];
+    if (built !== i) { $('cap').innerHTML = s.caption.map((w, k) => `<span class="${k === s.accent ? 'acc' : ''}">${w}</span>`).join(''); built = i; }
+    const leave = 1 - out(prog(t, s.start + s.dur - .45, .35));
+    [...$('cap').children].forEach((el, k) => { const p = out(prog(t, s.start + .2 + k * .3, .6)); el.style.opacity = clamp(p * 1.6) * leave; el.style.transform = `translateY(${(1 - p) * 30}px)`; });
+  } else { $('cap').innerHTML = ''; built = -1; }
+  $('end').style.opacity = endP;
+  [...$('end').children].forEach((c, k) => { const q = out(prog(t, S.end.start + .35 + k * .2, .7)); c.style.opacity = clamp(q * 1.4); c.style.transform = `translateY(${(1 - q) * 30}px)`; });
+}
+window.setup = setup; window.render = render;
+</script>
+</body>
+</html>
