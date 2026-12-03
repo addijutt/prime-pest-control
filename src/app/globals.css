@@ -5495,43 +5495,134 @@ button:active {
   line-height: 1.25;
 }
 
-/* Related links (chips) */
+/* Related links: cards with the service's pest picture, name, starting price and an arrow (3 Dec 2026) */
 .related-links {
-  margin-top: 36px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid #e6ece8;
 }
 
 .related-links__title {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   color: #111;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 800;
 }
 
 .related-links ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.related-links a {
-  display: inline-block;
-  padding: 10px 18px;
-  border: 1.5px solid var(--theme-green);
-  border-radius: 999px;
-  color: var(--theme-green);
-  font-size: 15px;
-  font-weight: 700;
+.related-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 12px 14px 12px 12px;
+  border: 1px solid #e3ece6;
+  border-radius: 16px;
+  background: #fff;
+  color: #111;
   text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.related-card:hover,
+.related-card:active,
+.related-card:focus-visible {
+  color: #111;
+  border-color: var(--theme-green);
+  box-shadow: 0 12px 28px -18px rgba(15, 31, 23, 0.45);
+  transform: translateY(-2px);
+}
+
+.related-card__pic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: #f3f8f5;
+  color: var(--theme-green);
+}
+
+.related-card__pic img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.related-card__pic svg {
+  width: 26px;
+  height: 26px;
+}
+
+.related-card__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.related-card__text strong {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.related-card__text small {
+  color: var(--theme-green);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.related-card__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f3f8f5;
+  color: var(--theme-green);
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.related-links a:hover,
-.related-links a:focus-visible {
+.related-card__arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.related-card:hover .related-card__arrow,
+.related-card:focus-visible .related-card__arrow {
   background: var(--theme-green);
   color: #fff;
+}
+
+@media (max-width: 767px) {
+  .related-links {
+    margin-top: 36px;
+    padding-top: 26px;
+  }
+  .related-links ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .related-card__pic {
+    width: 48px;
+    height: 48px;
+  }
+  .related-card__pic img {
+    width: 38px;
+    height: 38px;
+  }
 }
 
 .community-others-section {
@@ -6280,3 +6371,227 @@ i[class*="fa-"] {
 .fa-certificate { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 3.2 1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z'/%3E%3Cpath d='M7.6 14.4 6.5 23l5.5-3 5.5 3-1.1-8.6A8.9 8.9 0 0 1 12 16a8.9 8.9 0 0 1-4.4-1.6z'/%3E%3C/svg%3E"); }
 .fa-whatsapp { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z'/%3E%3C/svg%3E"); }
 i.contact-why-choose__icon-fa, i.contact-info-card__icon { width: 24px; height: 24px; }
+
+
+/* Safety + prevention v3 (3 Dec 2026): one reassuring family photo with trust badges (ad style), content on the right */
+.safety-v3 {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 56px;
+  align-items: start;
+}
+.safety-v3__visual {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  margin: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #e8f3ec, #f6efe2);
+  aspect-ratio: 4 / 5;
+  box-shadow: 0 24px 60px -28px rgba(15, 31, 23, 0.35);
+}
+.safety-v3__visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.safety-v3__badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: #0f1f17;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.3);
+}
+.safety-v3__badge svg {
+  width: 18px;
+  height: 18px;
+  color: #e0475c;
+}
+.safety-v3__card {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.35);
+}
+.safety-v3__card-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--theme-green);
+  color: #fff;
+}
+.safety-v3__card-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.safety-v3__card strong {
+  display: block;
+  color: #0f1f17;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.safety-v3__card small {
+  display: block;
+  margin-top: 4px;
+  color: #4a5a52;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.safety-v3__content .theme-split__title {
+  margin-bottom: 26px;
+}
+.safety-v3__list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.safety-v3__list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  color: #222;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.safety-v3__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e8f3ec;
+  color: var(--theme-green);
+}
+.safety-v3__icon svg {
+  width: 22px;
+  height: 22px;
+}
+.safety-v3__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.safety-v3__chips li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #f3f8f5;
+  color: var(--theme-green);
+  font-size: 13.5px;
+  font-weight: 800;
+}
+.safety-v3__h3 {
+  margin: 36px 0 14px;
+  padding-top: 28px;
+  border-top: 1px solid #e6ece8;
+  color: #111;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.safety-v3__tips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.safety-v3__tips li {
+  display: flex;
+  gap: 12px;
+  color: #333;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.safety-v3__tips li span {
+  flex: none;
+  padding-top: 1px;
+  color: var(--theme-green);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 1024px) {
+  .safety-v3 {
+    gap: 36px;
+  }
+  .safety-v3__tips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .safety-v3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  /* Phones: title first, then the photo, then the points */
+  .safety-v3__content {
+    display: contents;
+  }
+  .safety-v3__content > .theme-split__eyebrow { order: -3; margin-bottom: 0; }
+  .safety-v3__content > .theme-split__title { order: -2; margin: -20px 0 0; }
+  .safety-v3__visual {
+    position: relative;
+    top: 0;
+    order: -1;
+    aspect-ratio: 4 / 5;
+    border-radius: 20px;
+  }
+  .safety-v3__list,
+  .safety-v3__chips,
+  .safety-v3__h3,
+  .safety-v3__tips {
+    margin-top: 0;
+  }
+  .safety-v3__h3 { margin-top: 8px; }
+  .safety-v3__chips { margin-top: -12px; }
+  .safety-v3__tips { margin-top: -14px; }
+  .safety-v3__badge {
+    top: 14px;
+    left: 14px;
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+  .safety-v3__card {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .safety-v3__card-icon { width: 44px; height: 44px; }
+  .safety-v3__card strong { font-size: 17px; }
+  .safety-v3__card small { font-size: 13px; }
+  .safety-v3__list li { font-size: 16px; }
+}

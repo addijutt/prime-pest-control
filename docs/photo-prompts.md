@@ -227,3 +227,11 @@ share the same picture.
 3. The rest of B, C and D.
 
 When a real job photo of the same slot exists, it replaces the stand-in (same key, same file name).
+
+## Safety section photo (all service pages and the homepage)
+
+`public/assets/img/safety/family-pets-safe.webp` (1080 x 1350, 4:5), shown in "Safe for Your Family, Hard for Pests" with two badges on it. ChatGPT stand-in made 3 Dec 2026 (AI picture: never call it a customer or a real job). The long prompt made ChatGPT ask for a reference image; this short one worked in a new chat:
+
+> Generate from scratch: a new photorealistic image, portrait 4:5. A bright modern Dubai apartment living room with big windows and blurred Marina towers outside, warm afternoon light. A happy girl of about 6 sits on a cream rug, laughing and hugging a calm golden retriever. Her mother smiles on a beige sofa behind them, slightly out of focus. Clean, airy, neutral colours, a few green plants. Girl and dog in the middle of the frame, empty space at the top left and along the bottom. No text, no logos.
+
+Keep the bottom fifth free of anything important: the "Safe for kids & pets" card covers it.
