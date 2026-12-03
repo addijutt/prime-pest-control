@@ -1,11 +1,18 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
+import { Nunito_Sans, Oswald, Roboto } from 'next/font/google';
 import './globals.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import FloatingWhatsApp from '../components/FloatingWhatsApp';
 import FooterCall from '../components/FooterCall';
 import LeadLogger from '../components/LeadLogger';
+
+// Fonts are self-hosted at build time (no render-blocking request to Google Fonts) and get a size-matched
+// fallback, so text does not jump when the font arrives. CSS uses var(--font-nunito) / --font-oswald / --font-roboto.
+const nunito = Nunito_Sans({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], display: 'swap', variable: '--font-nunito' });
+const oswald = Oswald({ subsets: ['latin'], weight: ['200', '700'], display: 'swap', preload: false, variable: '--font-oswald' });
+const roboto = Roboto({ subsets: ['latin'], weight: ['700'], display: 'swap', preload: false, variable: '--font-roboto' });
 
 export const metadata: Metadata = {
   title: 'Pest & Bird Control Dubai | Prime Pest Control | 055 304 5256',
@@ -162,7 +169,7 @@ const websiteSchema = {
   inLanguage: 'en-AE',
 };
 
-const CRITICAL_CSS = `.call-company{font-size:1.2rem}.call-us a{color:#fff}#hero.home-hero{background:none;padding-top:0;margin-top:188px}#hero:not(.home-hero){background:url(/assets/img/hero-bg-v2.webp) no-repeat center top/1440px auto;padding-top:10px;margin-top:0}#hero:not(.home-hero) h1{text-align:center;display:block}.no-bm{margin-bottom:0}.family-roboto{font-family:'Nunito Sans',Arial,sans-serif}.text-center{text-align:center}.panel p span{font-size:1.3125rem;line-height:1.5rem;display:inline-block}.color-dark-grey{color:#504c4c}.visible-lg,.visible-md,.visible-sm,.visible-xs{display:none!important}.panel .img-responsive{text-align:center;display:inline-block;margin:0 auto}.nopad{padding:0}.special-list{padding-left:0;list-style:none;width:100%;max-width:100%;margin:0 auto 20px}.text-left{text-align:left}.special-list li{font-family:'Nunito Sans';padding:5px 0;font-size:1rem;color:#505050}@media (max-width:75rem){#hero.home-hero{margin-top:188px}#hero:not(.home-hero){margin-top:121px}.special-list li{font-size:.75rem;line-height:1.5rem}}@media (max-width:47.9375rem){.visible-xs{display:block!important}.hidden-xs{display:none!important}}@media (max-width:48rem){.special-list li{font-size:1rem}}@media (max-width:30rem){.block-in-mobile{display:block;clear:both;margin:10px 0}.call-us .block-in-mobile{margin:0}#hero:not(.home-hero)>.container{padding:0 5px}.home h1,.home .home-hero-mobile__title{font-size:1.75rem;line-height:2.25rem}.home .panel p.size-22{line-height:1.5rem;font-size:1.125rem}.panel p,.special-list li{text-align:center}.online-only{font-size:1rem!important}}`;
+const CRITICAL_CSS = `.call-company{font-size:1.2rem}.call-us a{color:#fff}#hero.home-hero{background:none;padding-top:0;margin-top:188px}#hero:not(.home-hero){background:url(/assets/img/hero-bg-v2.webp) no-repeat center top/1440px auto;padding-top:10px;margin-top:0}#hero:not(.home-hero) h1{text-align:center;display:block}.no-bm{margin-bottom:0}.family-roboto{font-family:var(--font-nunito),Arial,sans-serif}.text-center{text-align:center}.panel p span{font-size:1.3125rem;line-height:1.5rem;display:inline-block}.color-dark-grey{color:#504c4c}.visible-lg,.visible-md,.visible-sm,.visible-xs{display:none!important}.panel .img-responsive{text-align:center;display:inline-block;margin:0 auto}.nopad{padding:0}.special-list{padding-left:0;list-style:none;width:100%;max-width:100%;margin:0 auto 20px}.text-left{text-align:left}.special-list li{font-family:var(--font-nunito);padding:5px 0;font-size:1rem;color:#505050}@media (max-width:75rem){#hero.home-hero{margin-top:188px}#hero:not(.home-hero){margin-top:121px}.special-list li{font-size:.75rem;line-height:1.5rem}}@media (max-width:47.9375rem){.visible-xs{display:block!important}.hidden-xs{display:none!important}}@media (max-width:48rem){.special-list li{font-size:1rem}}@media (max-width:30rem){.block-in-mobile{display:block;clear:both;margin:10px 0}.call-us .block-in-mobile{margin:0}#hero:not(.home-hero)>.container{padding:0 5px}.home h1,.home .home-hero-mobile__title{font-size:1.75rem;line-height:2.25rem}.home .panel p.size-22{line-height:1.5rem;font-size:1.125rem}.panel p,.special-list li{text-align:center}.online-only{font-size:1rem!important}}`;
 
 export default function RootLayout({
   children,
@@ -170,53 +177,34 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${nunito.variable} ${oswald.variable} ${roboto.variable}`}>
       <head>
-        {/* Fonts — loaded directly so names resolve in CSS */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Oswald:wght@200;700&family=Roboto:wght@700&display=swap"
-        />
+        {/* Icons: no icon font any more; the few icons we use are drawn in globals.css ("Icons" block) */}
 
-        {/* Font Awesome */}
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
-
-        {/* Preload hero image */}
-        <link rel="preload" href="/assets/img/pest_control_near_me.webp" as="image" />
+        {/* Hero photo is the largest thing on the first screen (LCP): fetch it first */}
+        <link rel="preload" href="/assets/img/pest_control_near_me.webp" as="image" fetchPriority="high" />
 
         {/* Inline critical CSS */}
         <style dangerouslySetInnerHTML={{ __html: CRITICAL_CSS }} />
 
-        {/* Google Tag Manager: only on the live site (localhost and vercel.app previews were counted as visitors) */}
-        <Script id="gtm-script" strategy="beforeInteractive">{`
-          if (location.hostname === 'www.primepestcontrol.ae') {
-          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-          })(window,document,'script','dataLayer','GTM-MLXL4T5N');
-          }
-        `}</Script>
-        {/* GA4: only on the live site; gtag() always exists so click events never throw */}
+        {/* GTM + GA4: only on the live site (localhost and vercel.app previews were counted as visitors).
+            gtag() and the dataLayer exist at once, so click events are queued and never throw; the two Google
+            scripts (about 360 KB) download only after the page has loaded, so they no longer slow the first screen. */}
         <Script id="ga4-init" strategy="afterInteractive">{`
           window.dataLayer = window.dataLayer || [];
           function gtag(){ dataLayer.push(arguments); }
           window.gtag = gtag;
           if (location.hostname === 'www.primepestcontrol.ae') {
-            var ga = document.createElement('script');
-            ga.async = true;
-            ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-VF1DJE32KE';
-            document.head.appendChild(ga);
+            dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
             gtag('js', new Date());
             gtag('config', 'G-VF1DJE32KE');
+            var loadTags = function () {
+              ['https://www.googletagmanager.com/gtm.js?id=GTM-MLXL4T5N', 'https://www.googletagmanager.com/gtag/js?id=G-VF1DJE32KE'].forEach(function (src) {
+                var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+              });
+            };
+            if (document.readyState === 'complete') setTimeout(loadTags, 0);
+            else window.addEventListener('load', function () { setTimeout(loadTags, 0); });
           }
         `}</Script>
 

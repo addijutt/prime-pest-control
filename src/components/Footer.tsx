@@ -20,7 +20,7 @@ const Footer: React.FC = () => (
   <footer id="footer">
     <div className="container">
       <div className="footer-logo">
-        <img src={FooterLogo} alt="Prime Pest Control Dubai Logo" loading="eager" />
+        <img src={FooterLogo} alt="Prime Pest Control Dubai Logo" width={600} height={182} loading="lazy" />
       </div>
       <nav role="navigation">
         <ul id="footer-nav">

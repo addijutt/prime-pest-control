@@ -16,15 +16,15 @@ body {
 }
 
 /* === Base typography === */
-body { color: #000; font-size: 21px; font-family: 'Nunito Sans', sans-serif; font-weight: 300; background: #fff;margin: 0;
+body { color: #000; font-size: 21px; font-family: var(--font-nunito), sans-serif; font-weight: 300; background: #fff;margin: 0;
     padding: 0 }
-p { font-family: 'Nunito Sans', sans-serif; font-weight: 200; line-height: 26px; }
+p { font-family: var(--font-nunito), sans-serif; font-weight: 200; line-height: 26px; }
 a { color: #007033; text-decoration: none; }
 a:hover, a:active { color: #909090; text-decoration: none; }
 h1 { font-size: 34px; line-height: 38px; color: #007033; }
 h2 { font-size: 38px; color: #007033; }
-h1, h2, h3 { font-family: 'Nunito Sans', sans-serif; font-weight: 700; margin-top: 0; margin-bottom: 0; }
-strong, p strong { font-family: 'Nunito Sans', sans-serif; font-weight: 700; }
+h1, h2, h3 { font-family: var(--font-nunito), sans-serif; font-weight: 700; margin-top: 0; margin-bottom: 0; }
+strong, p strong { font-family: var(--font-nunito), sans-serif; font-weight: 700; }
 ul { margin-bottom: 0; }
 
 /* === Container === */
@@ -40,7 +40,7 @@ ul { margin-bottom: 0; }
 footer { background: #111; text-align: center; padding: 40px 0 28px; position: relative; }
 footer:after { content: ''; display: block; border-bottom: 5px solid #007033; margin-top: 24px; }
 footer nav { margin: 20px 0; }
-footer nav a { font-size: 14px; line-height: 24px; color: rgba(255,255,255,0.82); font-family: 'Nunito Sans', Arial, sans-serif; transition: color 0.15s ease; }
+footer nav a { font-size: 14px; line-height: 24px; color: rgba(255,255,255,0.82); font-family: var(--font-nunito), Arial, sans-serif; transition: color 0.15s ease; }
 footer nav a:hover { color: #fff; }
 footer small { font-size: 12px; color: rgba(255,255,255,0.5); display: block; margin-top: 16px; }
 #footer-nav { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
@@ -153,7 +153,7 @@ footer small { font-size: 12px; color: rgba(255,255,255,0.5); display: block; ma
   width: 100%;
   padding: 15px 20px;
   color: #1a1a1a;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0.2px;
@@ -192,7 +192,7 @@ footer small { font-size: 12px; color: rgba(255,255,255,0.5); display: block; ma
   gap: 8px;
   padding: 11px 20px 11px 32px;
   color: #3a3a3a;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 13.5px;
   font-weight: 500;
   text-decoration: none;
@@ -237,7 +237,7 @@ footer small { font-size: 12px; color: rgba(255,255,255,0.5); display: block; ma
   padding: 13px 16px;
   background: #007033;
   color: #fff !important;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
@@ -256,7 +256,7 @@ footer small { font-size: 12px; color: rgba(255,255,255,0.5); display: block; ma
   padding: 13px 16px;
   background: #FFBA27;
   color: #1a1a1a !important;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
@@ -273,7 +273,7 @@ footer small { font-size: 12px; color: rgba(255,255,255,0.5); display: block; ma
 .site-nav__list > li > a {
   color: #1a1a1a !important;
   font-weight: 500;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 0.85em;
   letter-spacing: 1px;
   line-height: 24px;
@@ -308,6 +308,7 @@ button:active {
 }
 
 .footer-logo img{
+    height: auto;
     max-width: 250px;
 }
 
@@ -334,7 +335,7 @@ button:active {
 }
 
 .contact-info-section__title {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 900;
   font-size: 40px;
   line-height: 48px;
@@ -376,7 +377,7 @@ button:active {
 }
 
 .contact-info-card__label {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 900;
   font-size: 24px;
   line-height: 33px;
@@ -384,7 +385,7 @@ button:active {
 }
 
 .contact-info-card__body {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 400;
   font-size: 20px;
   line-height: 27px;
@@ -455,7 +456,7 @@ button:active {
 }
 
 .contact-why-choose__title {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 900;
   font-size: 28px;
   line-height: 1.2;
@@ -476,7 +477,7 @@ button:active {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 600;
   font-size: 20px;
   line-height: 27px;
@@ -505,7 +506,7 @@ button:active {
 }
 
 .contact-main-layout__heading {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 900;
   font-size: 40px;
   line-height: 48px;
@@ -514,7 +515,7 @@ button:active {
 }
 
 .contact-main-layout__subheading {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 700;
   font-size: 24px;
   line-height: 33px;
@@ -526,7 +527,7 @@ button:active {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 700;
   font-size: 24px;
   line-height: 33px;
@@ -540,7 +541,7 @@ button:active {
 }
 
 .contact-main-layout__desc {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 135%;
@@ -549,7 +550,7 @@ button:active {
 }
 
 .contact-main-layout__location {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 900;
   font-size: 24px;
   line-height: 33px;
@@ -570,7 +571,7 @@ button:active {
 }
 
 .contact-form-v2__label {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 700;
   font-size: 14px;
   line-height: 32px;
@@ -654,7 +655,7 @@ button:active {
   color: #ffffff;
   border: none;
   border-radius: 100px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 700;
   font-size: 16px;
   line-height: 22px;
@@ -692,7 +693,7 @@ button:active {
   height: 53px;
   background: #F3EA00;
   border-radius: 100px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 700;
   font-size: 16px;
   line-height: 22px;
@@ -711,7 +712,7 @@ button:active {
 }
 
 .contact-main-layout__cta-link {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 500;
   font-size: 16px;
   line-height: 22px;
@@ -840,7 +841,7 @@ button:active {
     height: 53px;
     background: #F3EA00;
     border-radius: 100px;
-    font-family: 'Nunito Sans', Arial, sans-serif;
+    font-family: var(--font-nunito), Arial, sans-serif;
     font-weight: 700;
     font-size: 16px;
     line-height: 22px;
@@ -898,7 +899,7 @@ button:active {
 
 .legal-page-layout__content > h2 {
   margin: 0 0 16px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 900;
   font-size: clamp(32px, 3.5vw, 40px);
   line-height: 1.2;
@@ -962,7 +963,7 @@ button:active {
 
 .why-choose-us-sidebar__why-title {
   margin: 0;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 900;
   font-size: clamp(28px, 3vw, 40px);
   line-height: 1.2;
@@ -1006,7 +1007,7 @@ button:active {
 }
 
 .why-choose-us-sidebar__why-label {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 600;
   font-size: 20px;
   line-height: 27px;
@@ -1068,7 +1069,7 @@ button:active {
   height: 53px;
   background: #F3EA00;
   border-radius: 100px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 700;
   font-size: 16px;
   line-height: 22px;
@@ -1086,7 +1087,7 @@ button:active {
 }
 
 .residential-intro__cta-link {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 500;
   font-size: 16px;
   line-height: 22px;
@@ -1145,7 +1146,7 @@ button:active {
 
 .about-us-intro-section__why-title {
   margin: 0;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 900;
   font-size: clamp(28px, 3vw, 40px);
   line-height: 1.2;
@@ -1189,7 +1190,7 @@ button:active {
 }
 
 .about-us-intro-section__why-label {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 600;
   font-size: 20px;
   line-height: 27px;
@@ -1205,7 +1206,7 @@ button:active {
 
 .about-us-intro-section__heading {
   margin: 0 0 16px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 900;
   font-size: clamp(28px, 3vw, 40px);
   line-height: 48px;
@@ -1214,7 +1215,7 @@ button:active {
 
 .about-us-intro-section__subheading {
   margin: 0 0 12px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 900;
   font-size: 24px;
   line-height: 33px;
@@ -1223,7 +1224,7 @@ button:active {
 
 .about-us-intro-section__body-text {
   margin: 0 0 24px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 135%;
@@ -1247,7 +1248,7 @@ button:active {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 33px;
@@ -1307,7 +1308,7 @@ button:active {
 
 .about-us-why-hire-section__heading {
   margin: 0 0 16px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 900;
   font-size: clamp(28px, 3vw, 40px);
   line-height: 48px;
@@ -1316,7 +1317,7 @@ button:active {
 
 .about-us-why-hire-section__body {
   margin: 0;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 135%;
@@ -1344,7 +1345,7 @@ button:active {
 
 .about-us-cta-section__heading {
   margin: 0 0 16px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 900;
   font-size: clamp(28px, 3vw, 40px);
   line-height: 48px;
@@ -1353,7 +1354,7 @@ button:active {
 
 .about-us-cta-section__body {
   margin: 0 0 32px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 135%;
@@ -1376,7 +1377,7 @@ button:active {
   height: 53px;
   background: #F3EA00;
   border-radius: 100px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 700;
   font-size: 16px;
   line-height: 22px;
@@ -1395,7 +1396,7 @@ button:active {
 }
 
 .about-us-cta-section__estimate-link {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 500;
   font-size: 16px;
   line-height: 22px;
@@ -1570,7 +1571,7 @@ button:active {
   display: inline-block;
 }
 .privacy p {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: #111;
@@ -1578,7 +1579,7 @@ button:active {
 
 .privacy h3,
 .privacy h4 {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-weight: 800;
   color: #000;
 }
@@ -1594,7 +1595,7 @@ button:active {
 }
 
 .privacy ul li {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   font-weight: 400;
@@ -1615,7 +1616,7 @@ button:active {
     .call-us {
         display: block;
         margin-top: 150px;
-        font-family: 'Nunito Sans';
+        font-family: var(--font-nunito);
         font-size: 21px;
         font-weight: 700;
     }
@@ -1631,7 +1632,9 @@ button:active {
 :root {
   --theme-max-width: 1440px;
   --theme-hero-inset: 16px;
-  --header-height: 188px;
+  /* Real header height (Header.tsx measures it after load and keeps it in sync). Starting with the right
+     number stops the hero jumping when that measurement arrives (was 188px; real: 148px desktop, 101px phone). */
+  --header-height: 148px;
   /* extra breathing room below the fixed header, on top of the measured height */
   --header-gap: 24px;
   --theme-header-offset: calc(var(--header-height) + var(--header-gap));
@@ -2457,7 +2460,7 @@ button:active {
   padding: 12px 20px;
   background: #e6f1eb;
   border-radius: 20px 20px 0 0;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 20px;
   font-weight: 700;
   line-height: 27px;
@@ -2494,7 +2497,7 @@ button:active {
 
 .urgency-promo-card__eyebrow {
   margin: 0;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 17px;
   font-weight: 800;
   line-height: 23px;
@@ -2512,7 +2515,7 @@ button:active {
 }
 
 .urgency-promo-card__dollars {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 78px;
   font-weight: 900;
   line-height: 0.7;
@@ -2521,7 +2524,7 @@ button:active {
 
 .urgency-promo-card__cents {
   margin-top: 4px;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 26px;
   font-weight: 900;
   line-height: 1;
@@ -2530,7 +2533,7 @@ button:active {
 
 .urgency-promo-card__special {
   margin: 0;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 32px;
   font-weight: 700;
   line-height: 44px;
@@ -2547,7 +2550,7 @@ button:active {
 
 .urgency-promo-card__fineprint {
   margin: 0;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 12px;
   font-weight: 700;
   line-height: 16px;
@@ -2555,7 +2558,7 @@ button:active {
 }
 
 .urgency-promo-card__phone {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 32px;
   font-weight: 900;
   line-height: 44px;
@@ -2873,7 +2876,7 @@ button:active {
 .satisfaction-guarantee-section__quote-author {
   display: block;
   color: #000;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-roboto), sans-serif;
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -3314,6 +3317,7 @@ button:active {
     --theme-hero-gap: 16px;
     /* small gap so the hero card does not touch the header on phones */
     --header-gap: 12px;
+    --header-height: 101px;
   }
 
   .theme-section {
@@ -4201,7 +4205,7 @@ button:active {
   .header-mobile__location,
   .header-mobile__call {
     margin: 0;
-    font-family: 'Nunito Sans', Arial, sans-serif;
+    font-family: var(--font-nunito), Arial, sans-serif;
     font-size: 12px;
     line-height: 16px;
     font-weight: 700;
@@ -4275,7 +4279,7 @@ button:active {
   }
 
   .header-mobile-cta__prefix {
-    font-family: Oswald, Arial, sans-serif;
+    font-family: var(--font-oswald), Arial, sans-serif;
     font-size: 16px;
     font-weight: 700;
     line-height: 26px;
@@ -4284,7 +4288,7 @@ button:active {
   }
 
   .header-mobile-cta__highlight {
-    font-family: Oswald, Arial, sans-serif;
+    font-family: var(--font-oswald), Arial, sans-serif;
     font-size: 20px;
     font-weight: 700;
     line-height: 28px;
@@ -4296,7 +4300,7 @@ button:active {
   }
 
   .header-mobile-cta__phone {
-    font-family: Oswald, Arial, sans-serif;
+    font-family: var(--font-oswald), Arial, sans-serif;
     font-size: 18px;
     font-weight: 700;
     line-height: 26px;
@@ -4401,7 +4405,7 @@ button:active {
 
 .home-hero__highlight span {
   color: #fff;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: clamp(18px, 1.75vw, 24px);
   font-weight: 700;
   line-height: 1.3;
@@ -4549,14 +4553,14 @@ button:active {
 }
 
 .home-hero__pests-cta-label {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: clamp(12px, 1.1cqw, 15px);
   font-weight: 700;
   line-height: 1.2;
 }
 
 .home-hero__pests-cta-phone {
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: clamp(13px, 1.25cqw, 17px);
   font-weight: 900;
   line-height: 1.2;
@@ -4680,7 +4684,7 @@ button:active {
   .home-hero-mobile__title {
     margin: 0 0 12px;
     color: #fff;
-    font-family: 'Nunito Sans', Arial, sans-serif;
+    font-family: var(--font-nunito), Arial, sans-serif;
     font-size: 30px;
     font-weight: 900;
     line-height: 32px;
@@ -4719,7 +4723,7 @@ button:active {
 
   .home-hero-mobile__highlight span {
     color: #fff;
-    font-family: 'Nunito Sans', Arial, sans-serif;
+    font-family: var(--font-nunito), Arial, sans-serif;
     font-size: 14px;
     font-weight: 700;
     line-height: 18px;
@@ -4782,7 +4786,7 @@ button:active {
     margin: 0 0 16px;
     padding: 0 12px;
     color: #007033;
-    font-family: 'Nunito Sans', Arial, sans-serif;
+    font-family: var(--font-nunito), Arial, sans-serif;
     font-size: 14px;
     font-weight: 900;
     line-height: 19px;
@@ -4820,7 +4824,7 @@ button:active {
 
   .home-hero-mobile__pest span {
     color: #000;
-    font-family: 'Nunito Sans', Arial, sans-serif;
+    font-family: var(--font-nunito), Arial, sans-serif;
     font-size: 11px;
     font-weight: 900;
     line-height: 15px;
@@ -4839,7 +4843,7 @@ button:active {
     width: 56px;
     height: 56px;
     color: #004A25;
-    font-family: 'Nunito Sans', Arial, sans-serif;
+    font-family: var(--font-nunito), Arial, sans-serif;
     font-size: 16px;
     font-weight: 900;
     line-height: 1.2;
@@ -4866,14 +4870,14 @@ button:active {
   }
 
   .home-hero-mobile__cta-label {
-    font-family: Roboto, Arial, sans-serif;
+    font-family: var(--font-roboto), Arial, sans-serif;
     font-size: 24px;
     font-weight: 700;
     line-height: 28px;
   }
 
   .home-hero-mobile__cta-phone {
-    font-family: Roboto, Arial, sans-serif;
+    font-family: var(--font-roboto), Arial, sans-serif;
     font-size: 28px;
     font-weight: 700;
     line-height: 28px;
@@ -4883,7 +4887,7 @@ button:active {
     margin: 0 0 16px;
     padding: 0 4px;
     color: #000;
-    font-family: Oswald, Arial, sans-serif;
+    font-family: var(--font-oswald), Arial, sans-serif;
     font-size: 16px;
     font-weight: 200;
     line-height: 26px;
@@ -4919,7 +4923,7 @@ button:active {
 
   .home-hero-mobile__benefit span {
     color: #505050;
-    font-family: Oswald, Arial, sans-serif;
+    font-family: var(--font-oswald), Arial, sans-serif;
     font-size: 16px;
     font-weight: 700;
     line-height: 25px;
@@ -4960,7 +4964,7 @@ button:active {
   }
 
   .whatsapp-bar__number {
-    font-family: 'Nunito Sans', Arial, sans-serif;
+    font-family: var(--font-nunito), Arial, sans-serif;
     font-size: 17px;
     font-weight: 800;
     line-height: 1;
@@ -5214,7 +5218,7 @@ button:active {
   top: 50%;
   transform: translateY(-50%) translateX(10px);
   white-space: nowrap;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -5992,7 +5996,7 @@ button:active {
   border-right: 1px solid #edf1ee;
   border-radius: 13px 0 0 13px;
   background: #f6f9f7;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
 }
 
 .mega-menu__title {
@@ -6053,7 +6057,7 @@ button:active {
   margin: 0 0 6px;
   padding: 0 10px;
   color: #8a939e;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -6071,7 +6075,7 @@ button:active {
   padding: 6px 10px;
   border-radius: 8px;
   color: #1f2933 !important;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 14.5px;
   font-weight: 500;
   line-height: 1.35;
@@ -6120,7 +6124,7 @@ button:active {
   padding: 12px 20px 6px 32px;
   background: #f1f5f2;
   color: var(--theme-green);
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -6162,7 +6166,7 @@ button:active {
   background: var(--theme-yellow);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
   color: #111 !important;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 17px;
   font-weight: 800;
   text-decoration: none !important;
@@ -6181,7 +6185,7 @@ button:active {
 
 .hero-v2-actions__call {
   color: #fff !important;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none !important;
@@ -6209,7 +6213,7 @@ button:active {
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.28);
   color: #fff;
-  font-family: 'Nunito Sans', Arial, sans-serif;
+  font-family: var(--font-nunito), Arial, sans-serif;
   font-size: 13px;
   font-weight: 700;
 }
@@ -6252,3 +6256,27 @@ button:active {
     font-size: 11.5px;
   }
 }
+
+/* Icons: replaces the Font Awesome stylesheet (render-blocking, about 170 KB with its font) for the 10 icons the
+   site uses. Same class names, so the markup stays <i className="fa-solid fa-phone" />. Each icon is an SVG mask
+   painted in the current text colour, 1em square. Shapes based on Feather icons (MIT). */
+i[class*="fa-"] {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+  font-style: normal;
+}
+.fa-phone { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E"); }
+.fa-bars { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M3 6h18M3 12h18M3 18h18'/%3E%3C/svg%3E"); }
+.fa-times, .fa-xmark { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E"); }
+.fa-chevron-up { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/svg%3E"); }
+.fa-location-dot { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1.5a8 8 0 0 0-8 8c0 5.8 8 13 8 13s8-7.2 8-13a8 8 0 0 0-8-8zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z'/%3E%3C/svg%3E"); }
+.fa-clock { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E"); }
+.fa-thumbs-up { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14zM2 13a2 2 0 0 1 2-2h1.5v11H4a2 2 0 0 1-2-2v-7z'/%3E%3C/svg%3E"); }
+.fa-certificate { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 3.2 1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z'/%3E%3Cpath d='M7.6 14.4 6.5 23l5.5-3 5.5 3-1.1-8.6A8.9 8.9 0 0 1 12 16a8.9 8.9 0 0 1-4.4-1.6z'/%3E%3C/svg%3E"); }
+.fa-whatsapp { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z'/%3E%3C/svg%3E"); }
+i.contact-why-choose__icon-fa, i.contact-info-card__icon { width: 24px; height: 24px; }

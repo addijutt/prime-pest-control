@@ -18,7 +18,7 @@ export interface HeroImageSet {
 /** Current images, used until the real ones are added */
 const FALLBACK = {
   background: '/assets/img/pest_control_near_me.webp',
-  technician: '/assets/img/hero-guy-transparent.png',
+  technician: '/assets/img/hero-guy-transparent.webp',
 };
 
 export const HERO_IMAGE_SETS: Record<HeroImageSetId, HeroImageSet> = {

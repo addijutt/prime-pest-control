@@ -125,7 +125,7 @@ const Header: React.FC = () => {
             {/* Mobile top bar */}
             <div className="header-mobile">
               <Link href="/" className="header-mobile__logo">
-                <img src={NewMobileLogo} alt="Prime Pest Control Dubai" loading="eager" />
+                <img src={NewMobileLogo} alt="Prime Pest Control Dubai" width={197} height={180} loading="eager" />
               </Link>
               <a href={`tel:${PHONE_RAW}`} className="header-mobile__tagline">
                 <p className="header-mobile__location">Serving Dubai, UAE</p>
@@ -147,7 +147,7 @@ const Header: React.FC = () => {
             <div className="header-top-row hidden-xs">
               <div className="header-logo">
                 <Link href="/" className="site-logo">
-                  <img src={NewLogo} alt="Prime Pest Control Dubai Logo" loading="eager" />
+                  <img src={NewLogo} alt="Prime Pest Control Dubai Logo" width={495} height={150} loading="eager" />
                   <span className="sr-only">Prime Pest Control Dubai</span>
                 </Link>
               </div>
@@ -213,7 +213,7 @@ const Header: React.FC = () => {
       >
         <div className="mobile-drawer__head">
           <Link href="/" className="mobile-drawer__logo-link" onClick={closeDrawer}>
-            <img src={NewMobileLogo} alt="Prime Pest Control Dubai" />
+            <img src={NewMobileLogo} alt="Prime Pest Control Dubai" width={197} height={180} />
           </Link>
           <button className="mobile-drawer__close" onClick={closeDrawer} aria-label="Close menu">
             <i className="fa fa-times" aria-hidden="true"></i>
