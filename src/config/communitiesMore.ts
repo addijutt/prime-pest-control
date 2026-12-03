@@ -3,9 +3,10 @@ import { aed } from './prices';
 
 // Community pages, batch 2 (21 Nov 2026). Rules: no em dashes, headings without colons, prices via aed().
 
-const photos = (intro: string, tips: string, name: string) => ({
-  intro: { brief: intro, alt: `Prime Pest Control in ${name}, Dubai` },
-  tips: { brief: tips, alt: `Pest control technician at work in ${name}` },
+// real: a stand-in area photo (real photo, never AI) with an alt that describes it and the licence credit
+const photos = (intro: string, tips: string, name: string, real?: { src: string; alt: string; credit?: string }, tipsReal?: { src: string; alt: string }) => ({
+  intro: { brief: intro, alt: `Prime Pest Control in ${name}, Dubai`, ...real },
+  tips: { brief: tips, alt: `Pest control technician at work in ${name}`, ...tipsReal },
 });
 
 export const MORE_COMMUNITIES: Community[] = [
@@ -42,7 +43,7 @@ export const MORE_COMMUNITIES: Community[] = [
       { question: 'How much is pest control for a Business Bay apartment?', answer: `General treatment for a studio or 1-bedroom starts from ${aed('general-apartment')}.` },
     ],
     nearby: ['downtown-dubai', 'jumeirah', 'al-barsha'],
-    photos: photos('Business Bay towers along the Dubai Canal with our technician or vehicle in front', 'Technician fitting a balcony net on a Business Bay tower', 'Business Bay'),
+    photos: photos('Business Bay towers along the Dubai Canal with our technician or vehicle in front', 'Technician fitting a balcony net on a Business Bay tower', 'Business Bay', { src: '/assets/img/jobs/pest-control-business-bay-intro.webp', alt: 'Business Bay towers along the Dubai Canal at sunset', credit: 'Photo: Iwona Rege, CC BY-SA 4.0, Wikimedia Commons (cropped)' }, { src: '/assets/img/jobs/pest-control-business-bay-tips.webp', alt: 'Four photos of the tips: a mattress seam checked with a torch, water run into an unused bathroom drain, a building garbage room being treated, a fine bird net on a balcony' }),
   },
   {
     slug: 'downtown-dubai',
@@ -77,7 +78,7 @@ export const MORE_COMMUNITIES: Community[] = [
       { question: 'Do I need to leave the apartment during treatment?', answer: 'Usually only the treated rooms for 1 to 2 hours; bed bug treatment about 4 hours.' },
     ],
     nearby: ['business-bay', 'jumeirah', 'dubai-marina'],
-    photos: photos('Downtown Dubai towers with our technician or vehicle in front', 'Technician inspecting a mattress in a Downtown holiday home', 'Downtown Dubai'),
+    photos: photos('Downtown Dubai towers with our technician or vehicle in front', 'Technician inspecting a mattress in a Downtown holiday home', 'Downtown Dubai', { src: '/assets/img/jobs/pest-control-downtown-dubai-intro.webp', alt: 'Downtown Dubai from above, with the Old Town and the Burj Lake', credit: 'Photo: Dudva, CC BY-SA 4.0, Wikimedia Commons (cropped)' }, { src: '/assets/img/jobs/pest-control-downtown-dubai-tips.webp', alt: 'Four photos of the tips: a sofa seam checked with a torch, a balcony door closed at dusk, water run into an unused bathroom drain, a building garbage room being treated' }),
   },
   {
     slug: 'jumeirah',
@@ -113,7 +114,7 @@ export const MORE_COMMUNITIES: Community[] = [
       { question: 'Do you treat the garden as well?', answer: 'Yes. Every villa treatment includes the garden, drains and boundary walls.' },
     ],
     nearby: ['al-barsha', 'downtown-dubai', 'palm-jumeirah'],
-    photos: photos('A Jumeirah villa with a mature garden, our service vehicle outside', 'Technician inspecting a villa door frame for termites', 'Jumeirah'),
+    photos: photos('A Jumeirah villa with a mature garden, our service vehicle outside', 'Technician inspecting a villa door frame for termites', 'Jumeirah', { src: '/assets/img/jobs/pest-control-jumeirah-intro.webp', alt: 'Jumeirah Mosque with palm trees in Jumeirah', credit: 'Photo: Leandro Neumann Ciuffo, CC BY 2.0, Wikimedia Commons (cropped)' }, { src: '/assets/img/jobs/pest-control-jumeirah-tips.webp', alt: 'Four photos of the tips: a door frame checked for termites, irrigation kept away from the villa wall, a floor drain cover being closed, a pigeon nest found under solar panels' }),
   },
   {
     slug: 'dubai-silicon-oasis',
@@ -148,7 +149,7 @@ export const MORE_COMMUNITIES: Community[] = [
       { question: 'How much is cockroach treatment?', answer: `Cockroach treatment for a studio or 1-bedroom starts from ${aed('cockroach-apartment')}.` },
     ],
     nearby: ['international-city', 'mirdif', 'deira'],
-    photos: photos('Dubai Silicon Oasis buildings or villas with our technician or vehicle in front', 'Technician treating an apartment kitchen in Silicon Oasis', 'Dubai Silicon Oasis'),
+    photos: photos('Dubai Silicon Oasis buildings or villas with our technician or vehicle in front', 'Technician treating an apartment kitchen in Silicon Oasis', 'Dubai Silicon Oasis', { src: '/assets/img/jobs/pest-control-dubai-silicon-oasis-intro.webp', alt: 'Apartment towers and Silicon Central mall in Dubai Silicon Oasis', credit: 'Photo: 2muchnate, CC BY-SA 4.0, Wikimedia Commons (cropped)' }, { src: '/assets/img/jobs/pest-control-dubai-silicon-oasis-tips.webp', alt: 'Four photos of the tips: a floor drain cover being closed, a rubbish bag dropped in the chute, an empty flat treated before move-in, irrigation kept away from the villa wall' }),
   },
   {
     slug: 'the-springs-meadows',
@@ -184,7 +185,7 @@ export const MORE_COMMUNITIES: Community[] = [
       { question: 'Do you treat townhouses?', answer: `Yes, townhouses and villas, from ${aed('general-villa')}.` },
     ],
     nearby: ['jumeirah-park-islands', 'dubai-marina', 'jlt'],
-    photos: photos('A Springs townhouse or Meadows villa by the lake, our technician in front', 'Technician treating a garden planter for mosquitoes', 'The Springs & The Meadows'),
+    photos: photos('A Springs townhouse or Meadows villa by the lake, our technician in front', 'Technician treating a garden planter for mosquitoes', 'The Springs & The Meadows', { src: '/assets/img/jobs/pest-control-the-springs-meadows-intro.webp', alt: 'Golf greens and palm trees in Emirates Living, near The Springs and The Meadows', credit: 'Photo: giggel, CC BY 3.0, Wikimedia Commons (cropped)' }, { src: '/assets/img/jobs/pest-control-the-springs-meadows-tips.webp', alt: 'Four photos of the tips: standing water tipped out of a plant saucer, a short, freshly mown lawn, a door sweep being fitted, a snake photographed from a safe distance' }),
   },
   {
     slug: 'jumeirah-park-islands',
@@ -220,7 +221,7 @@ export const MORE_COMMUNITIES: Community[] = [
       { question: 'Do you treat around the lakes?', answer: 'We treat your plot and garden water features. Lakes and common areas are managed by the community.' },
     ],
     nearby: ['the-springs-meadows', 'dubai-marina', 'jlt'],
-    photos: photos('A Jumeirah Park or Jumeirah Islands villa with garden, technician in front', 'Technician with snake removal equipment in a villa garden', 'Jumeirah Park & Jumeirah Islands'),
+    photos: photos('A Jumeirah Park or Jumeirah Islands villa with garden, technician in front', 'Technician with snake removal equipment in a villa garden', 'Jumeirah Park & Jumeirah Islands', undefined, { src: '/assets/img/jobs/pest-control-jumeirah-park-islands-tips.webp', alt: 'Four photos of the tips: a rodent bait station by the garden wall, a door sweep being fitted, a clean, flowing garden water feature, a door frame checked for termites' }),
   },
   {
     slug: 'damac-hills',
@@ -256,7 +257,7 @@ export const MORE_COMMUNITIES: Community[] = [
       { question: 'How often should a DAMAC Hills villa be treated?', answer: 'Most owners choose quarterly visits, with extra visits in summer.' },
     ],
     nearby: ['arabian-ranches', 'motor-city-sports-city', 'al-barari'],
-    photos: photos('A DAMAC Hills villa or townhouse with golf course view, technician in front', 'Technician treating a villa garden boundary wall', 'DAMAC Hills'),
+    photos: photos('A DAMAC Hills villa or townhouse with golf course view, technician in front', 'Technician treating a villa garden boundary wall', 'DAMAC Hills', undefined, { src: '/assets/img/jobs/pest-control-damac-hills-tips.webp', alt: 'Four photos of the tips: a door sweep being fitted, wood and rubble cleared from along a wall, standing water tipped out of a plant saucer, one warm garden light at dusk' }),
   },
   {
     slug: 'motor-city-sports-city',
@@ -292,7 +293,7 @@ export const MORE_COMMUNITIES: Community[] = [
       { question: 'How much is tick treatment?', answer: `Tick treatment starts from ${aed('tick')}.` },
     ],
     nearby: ['damac-hills', 'dubailand', 'dubai-south'],
-    photos: photos('Motor City or Studio City buildings and townhouses with our technician in front', 'Technician treating a ground-floor patio and garden border for ticks', 'Motor City, Sports City & Studio City'),
+    photos: photos('Motor City or Studio City buildings and townhouses with our technician in front', 'Technician treating a ground-floor patio and garden border for ticks', 'Motor City, Sports City & Studio City', { src: '/assets/img/jobs/pest-control-motor-city-sports-city-intro.webp', alt: 'Motor City and the communities around it at night, seen from above', credit: 'Photo: أمين علوان, CC BY-SA 4.0, Wikimedia Commons (cropped)' }, { src: '/assets/img/jobs/pest-control-motor-city-sports-city-tips.webp', alt: 'Four photos of the tips: a dog checked for ticks, a crack sealed where the wall meets the patio, a door sweep being fitted, a floor drain cover being closed' }),
   },
   {
     slug: 'international-city',
@@ -326,7 +327,7 @@ export const MORE_COMMUNITIES: Community[] = [
       { question: 'Can you treat a whole building?', answer: 'Yes, common areas, garbage rooms and drains on contract for building owners.' },
     ],
     nearby: ['dubai-silicon-oasis', 'mirdif', 'deira'],
-    photos: photos('An International City building cluster with our technician or vehicle in front', 'Technician treating an apartment kitchen in International City', 'International City'),
+    photos: photos('An International City building cluster with our technician or vehicle in front', 'Technician treating an apartment kitchen in International City', 'International City', undefined, { src: '/assets/img/jobs/pest-control-international-city-tips.webp', alt: 'Four photos of the tips: neighbouring flats treated together, a sofa seam checked with a torch, food kept in closed containers, a floor drain cover being closed' }),
   },
   {
     slug: 'deira',
@@ -361,7 +362,7 @@ export const MORE_COMMUNITIES: Community[] = [
       { question: 'Can you stop pigeons on a Deira building?', answer: 'Yes, with spikes, wire or netting depending on the ledge or balcony.' },
     ],
     nearby: ['international-city', 'dubai-silicon-oasis', 'mirdif'],
-    photos: photos('A Deira street with older buildings and our service vehicle in front', 'Technician servicing a restaurant kitchen or shop store room in Deira', 'Deira'),
+    photos: photos('A Deira street with older buildings and our service vehicle in front', 'Technician servicing a restaurant kitchen or shop store room in Deira', 'Deira', { src: '/assets/img/jobs/pest-control-deira-intro.webp', alt: 'Abra boats on Dubai Creek in Deira at dusk' }, { src: '/assets/img/jobs/pest-control-deira-tips.webp', alt: 'Four photos of the tips: the gap around a sink pipe sealed, a floor drain cover being closed, stock stored on shelves off the floor, a pest control service report on a tablet' }),
   },
   {
     slug: 'dubai-south',
@@ -397,7 +398,7 @@ export const MORE_COMMUNITIES: Community[] = [
       { question: 'Do you treat scorpions in Dubai South villas?', answer: `Yes, with a perimeter treatment and proofing advice, from ${aed('scorpion')}.` },
     ],
     nearby: ['dubailand', 'motor-city-sports-city', 'damac-hills'],
-    photos: photos('Dubai South homes with our service vehicle in front', 'Technician treating an empty new apartment before move-in', 'Dubai South'),
+    photos: photos('Dubai South homes with our service vehicle in front', 'Technician treating an empty new apartment before move-in', 'Dubai South', { src: '/assets/img/jobs/pest-control-dubai-south-intro.webp', alt: 'The Sun Plaza walkway at Expo City in Dubai South', credit: 'Photo: Dennis Sylvester Hurd, CC BY 2.0, Wikimedia Commons (cropped)' }, { src: '/assets/img/jobs/pest-control-dubai-south-tips.webp', alt: 'Four photos of the tips: an empty flat treated before move-in, water run into an unused bathroom drain, a door sweep being fitted, wood and rubble cleared from along a wall' }),
   },
   {
     slug: 'dubailand',
@@ -433,6 +434,6 @@ export const MORE_COMMUNITIES: Community[] = [
       { question: 'How much is villa pest control in Dubailand?', answer: `Villa and townhouse treatment, inside and garden, starts from ${aed('general-villa')}.` },
     ],
     nearby: ['arabian-ranches', 'damac-hills', 'motor-city-sports-city'],
-    photos: photos('A Dubailand townhouse community (Town Square, Mudon or Villanova) with our technician in front', 'Technician treating a townhouse garden boundary at the desert edge', 'Dubailand'),
+    photos: photos('A Dubailand townhouse community (Town Square, Mudon or Villanova) with our technician in front', 'Technician treating a townhouse garden boundary at the desert edge', 'Dubailand', { src: '/assets/img/jobs/pest-control-dubailand-intro.webp', alt: 'The canal walkway at Global Village in Dubailand', credit: 'Photo: Fadi Fayad Al Taoba, CC BY 3.0, Wikimedia Commons (cropped)' }, { src: '/assets/img/jobs/pest-control-dubailand-tips.webp', alt: 'Four photos of the tips: a door sweep being fitted, wood and rubble cleared from along a wall, irrigation kept away from the villa wall, a snake photographed from a safe distance' }),
   },
 ];

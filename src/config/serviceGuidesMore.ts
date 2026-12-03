@@ -65,8 +65,8 @@ export const MORE_GUIDES: Record<string, ServiceGuide> = {
     name: 'Mynah Control',
     title: 'Mynah Bird Control in Dubai',
     photos: {
-      intro: { brief: 'Common mynahs on a villa roof edge or AC unit in Dubai', alt: 'Mynah birds on a Dubai villa' },
-      signs: { brief: 'Mynah nest material pushed into a roof gap, light fitting or AC pipe hole', alt: 'Mynah nest in a roof gap' },
+      intro: { brief: 'Common mynahs on a villa roof edge or AC unit in Dubai', alt: 'Two common mynahs on the roof edge of a Dubai villa', src: '/assets/img/jobs/mynah-bird-control-intro.webp' },
+      signs: { brief: 'Mynah nest material pushed into a roof gap, light fitting or AC pipe hole', alt: 'Bird nest of dry grass, feathers and plastic in the gap under a villa roof tile, with droppings on the wall below', src: '/assets/img/jobs/mynah-bird-control-signs.webp' },
     },
     priceKeys: ['bird-other', 'bird-spikes', 'bird-net'],
     answer:
@@ -106,8 +106,8 @@ export const MORE_GUIDES: Record<string, ServiceGuide> = {
     name: 'Solar Panel Bird Proofing',
     title: 'Solar Panel Bird Proofing in Dubai',
     photos: {
-      intro: { brief: 'Rooftop solar panels on a Dubai villa with a mesh skirt fitted around the edges', alt: 'Solar panel bird proofing mesh on a Dubai villa' },
-      signs: { brief: 'Pigeon nest and droppings under solar panels before proofing', alt: 'Pigeon nest under solar panels' },
+      intro: { brief: 'Rooftop solar panels on a Dubai villa with a mesh skirt fitted around the edges', alt: 'Black wire mesh fitted all around the base of rooftop solar panels on a Dubai villa, closing the gap underneath', src: '/assets/img/jobs/solar-panel-bird-proofing-dubai-intro.webp' },
+      signs: { brief: 'Pigeon nest and droppings under solar panels before proofing', alt: 'Pigeon nest of twigs and feathers with droppings on the roof under villa solar panels, before bird proofing', src: '/assets/img/jobs/solar-panel-bird-proofing-dubai-signs.webp' },
     },
     priceKeys: ['solar-bird', 'pigeon'],
     answer:

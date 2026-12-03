@@ -433,8 +433,9 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
       images: [
         pest('Pigeon', '/pigeon-control-dubai'),
         pest('Mynah', '/mynah-bird-control'),
-        pest('House Crow', '/bird-control-dubai'),
+        pest('Dove', '/pigeon-control-dubai', 'collared-dove'),
         pest('House Sparrow', '/bird-control-dubai'),
+        pest('House Crow', '/bird-control-dubai'),
         pest('Bird Netting', '/bird-netting-dubai'),
         pest('Bird Spikes', '/bird-control-dubai'),
         pest('Bird Wire', '/bird-control-dubai'),
@@ -479,6 +480,7 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
         pest('Pigeon', '/pigeon-control-dubai'),
         pest('Pigeon Nest', '/pigeon-control-dubai'),
         pest('Pigeon Droppings', '/pigeon-control-dubai'),
+        pest('Dove', '/pigeon-control-dubai', 'collared-dove'),
         pest('Bird Netting', '/bird-netting-dubai'),
         pest('Bird Spikes', '/bird-control-dubai'),
         pest('Bird Wire', '/bird-control-dubai'),
@@ -486,7 +488,7 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
         pest('Solar Panel Mesh', '/solar-panel-bird-proofing-dubai'),
       ],
       bullets: [
-        'Professional pigeon removal from balconies, rooftops and AC units across Dubai',
+        'Professional pigeon and dove removal from balconies, rooftops and AC units across Dubai',
         'Anti-pigeon netting installation for apartments, villas and commercial buildings',
         'Pigeon spikes on ledges, parapets, signs and solar panels in all communities',
         'Pigeon gel and visual deterrents for ongoing, maintenance-free protection',
@@ -500,6 +502,7 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
       { question: 'Will spikes hurt the pigeons?', answer: 'No. Bird spikes prevent pigeons from landing but do not harm them. They are one of the most commonly used and humane pigeon deterrents used on buildings across Dubai.' },
       { question: 'My neighbour has pigeons. Will they just move to my balcony?', answer: 'Possibly. Pigeons that are deterred from one property may move to adjacent ones. If pigeon problems are building-wide, a coordinated approach with building management gives the best results.' },
       { question: 'How long does pigeon netting installation take?', answer: 'Most residential balcony netting installations take 2–4 hours. Larger commercial installations may take a full day. We provide a free assessment and quote before any work begins.' },
+      { question: 'Do you also stop doves nesting on the balcony?', answer: 'Yes. Doves are very common on Dubai balconies, and many people call them pigeons. Collared doves (beige with a black half-collar on the neck) and the smaller laughing doves build nests in planters, on ledges and in balcony corners, the same way pigeons do. We use the same methods: a fine net across the balcony, spikes or wire on ledges, and removal of the nest and droppings. Send us a photo of the bird on WhatsApp so we can fit the right net.' },
     ],
   },
   '/mynah-bird-control': {

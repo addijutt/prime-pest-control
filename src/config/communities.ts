@@ -41,8 +41,8 @@ const FIRST_COMMUNITIES: Community[] = [
     ],
     nearby: ['jlt', 'palm-jumeirah', 'discovery-gardens'],
     photos: {
-      intro: { brief: 'Our technician or service vehicle with Dubai Marina towers and the marina canal behind', alt: 'Prime Pest Control in dubai marina' },
-      tips: { brief: 'Technician on a Dubai Marina apartment balcony fitting a pigeon net', alt: 'Pest control technician at work' },
+      intro: { brief: 'Our technician or service vehicle with Dubai Marina towers and the marina canal behind', src: '/assets/img/jobs/pest-control-dubai-marina-intro.webp', alt: 'Dubai Marina towers and yachts in the marina on a sunny day', credit: 'Photo: lensnmatter, CC BY 2.0, Wikimedia Commons (cropped)' },
+      tips: { brief: 'Technician on a Dubai Marina apartment balcony fitting a pigeon net', alt: 'Four photos of the tips: a mattress seam checked with a torch, a floor drain cover being closed, a fine bird net on a balcony, a building garbage room being treated', src: '/assets/img/jobs/pest-control-dubai-marina-tips.webp' },
     },
   },
   {
@@ -81,7 +81,7 @@ const FIRST_COMMUNITIES: Community[] = [
     nearby: ['al-barsha', 'dubai-hills-estate', 'discovery-gardens'],
     photos: {
       intro: { brief: 'Our service vehicle on a JVC street with mid-rise buildings and townhouses', alt: 'Prime Pest Control in jvc' },
-      tips: { brief: 'Technician treating a JVC townhouse garden perimeter', alt: 'Pest control technician at work' },
+      tips: { brief: 'Technician treating a JVC townhouse garden perimeter', alt: 'Four photos of the tips: a gap checked by a construction site next door, irrigation kept away from the villa wall, a floor drain cover being closed, a building garbage room being treated', src: '/assets/img/jobs/pest-control-jvc-tips.webp' },
     },
   },
   {
@@ -118,8 +118,8 @@ const FIRST_COMMUNITIES: Community[] = [
     ],
     nearby: ['dubai-marina', 'discovery-gardens', 'al-barsha'],
     photos: {
-      intro: { brief: 'JLT towers around the lake with our technician or vehicle in front', alt: 'Prime Pest Control in jlt' },
-      tips: { brief: 'Technician treating a JLT apartment kitchen or an office pantry', alt: 'Pest control technician at work' },
+      intro: { brief: 'JLT towers around the lake with our technician or vehicle in front', src: '/assets/img/jobs/pest-control-jlt-intro.webp', alt: 'Jumeirah Lake Towers reflected in the lake at night', credit: 'Photo: Molochmeditates, CC BY-SA 4.0, Wikimedia Commons (cropped)' },
+      tips: { brief: 'Technician treating a JLT apartment kitchen or an office pantry', alt: 'Four photos of the tips: a balcony door closed at dusk, a rubbish bag dropped in the chute, food kept in closed containers, a pest control service report on a tablet', src: '/assets/img/jobs/pest-control-jlt-tips.webp' },
     },
   },
   {
@@ -156,8 +156,8 @@ const FIRST_COMMUNITIES: Community[] = [
     ],
     nearby: ['dubai-hills-estate', 'jvc', 'jlt'],
     photos: {
-      intro: { brief: 'An Al Barsha villa street with our service vehicle parked outside', alt: 'Prime Pest Control in al barsha' },
-      tips: { brief: 'Technician inspecting a villa door frame for termites in Al Barsha', alt: 'Pest control technician at work' },
+      intro: { brief: 'An Al Barsha villa street with our service vehicle parked outside', src: '/assets/img/jobs/pest-control-al-barsha-intro.webp', alt: 'Mall of the Emirates and Ski Dubai seen from Al Barsha', credit: 'Photo: Davide Mauro, CC BY-SA 4.0, Wikimedia Commons (cropped)' },
+      tips: { brief: 'Technician inspecting a villa door frame for termites in Al Barsha', alt: 'Four photos of the tips: a door frame checked for termites, irrigation kept away from the villa wall, a suitcase checked for bed bugs, a door sweep being fitted', src: '/assets/img/jobs/pest-control-al-barsha-tips.webp' },
     },
   },
   {
@@ -195,8 +195,8 @@ const FIRST_COMMUNITIES: Community[] = [
     ],
     nearby: ['dubai-hills-estate', 'al-barari', 'jvc'],
     photos: {
-      intro: { brief: 'Arabian Ranches villa with garden, our technician walking the perimeter', alt: 'Prime Pest Control in arabian ranches' },
-      tips: { brief: 'Technician fitting a door sweep or treating a garden boundary wall', alt: 'Pest control technician at work' },
+      intro: { brief: 'Arabian Ranches villa with garden, our technician walking the perimeter', src: '/assets/img/jobs/pest-control-arabian-ranches-intro.webp', alt: 'The Arabian Ranches golf course seen from a landscaped terrace', credit: 'Photo: JSPhotography2016, CC BY-SA 4.0, Wikimedia Commons (cropped)' },
+      tips: { brief: 'Technician fitting a door sweep or treating a garden boundary wall', alt: 'Four photos of the tips: a door sweep being fitted, irrigation kept away from the villa wall, wood and rubble cleared from along a wall, a pigeon nest found under solar panels', src: '/assets/img/jobs/pest-control-arabian-ranches-tips.webp' },
     },
   },
   {
@@ -234,7 +234,7 @@ const FIRST_COMMUNITIES: Community[] = [
     nearby: ['al-barsha', 'arabian-ranches', 'jvc'],
     photos: {
       intro: { brief: 'Dubai Hills Estate villas or apartments with park or golf landscaping, technician in front', alt: 'Prime Pest Control in dubai hills estate' },
-      tips: { brief: 'Technician placing ant bait along a garden-side door', alt: 'Pest control technician at work' },
+      tips: { brief: 'Technician placing ant bait along a garden-side door', alt: 'Four photos of the tips: ant bait gel along a skirting board, a spill wiped up next to a pet bowl, standing water tipped out of a plant saucer, a crack sealed where the wall meets the patio', src: '/assets/img/jobs/pest-control-dubai-hills-estate-tips.webp' },
     },
   },
   {
@@ -273,7 +273,7 @@ const FIRST_COMMUNITIES: Community[] = [
     nearby: ['arabian-ranches', 'dubai-hills-estate', 'mirdif'],
     photos: {
       intro: { brief: 'Lush Al Barari villa garden with water feature, technician treating planting', alt: 'Prime Pest Control in al barari' },
-      tips: { brief: 'Technician treating a water feature or planter for mosquito breeding', alt: 'Pest control technician at work' },
+      tips: { brief: 'Technician treating a water feature or planter for mosquito breeding', alt: 'Four photos of the tips: a clean, flowing garden water feature, planting trimmed back from the wall, a rodent bait station by the garden wall, a door frame checked for termites', src: '/assets/img/jobs/pest-control-al-barari-tips.webp' },
     },
   },
   {
@@ -310,8 +310,8 @@ const FIRST_COMMUNITIES: Community[] = [
     ],
     nearby: ['al-barari', 'arabian-ranches', 'al-barsha'],
     photos: {
-      intro: { brief: 'Established Mirdif villa with mature garden, our service vehicle outside', alt: 'Prime Pest Control in mirdif' },
-      tips: { brief: 'Technician checking a floor drain or treating a villa store room', alt: 'Pest control technician at work' },
+      intro: { brief: 'Established Mirdif villa with mature garden, our service vehicle outside', src: '/assets/img/jobs/pest-control-mirdif-intro.webp', alt: 'Mirdif villas seen from the air', credit: 'Photo: Subhashish Panigrahi, CC BY-SA 4.0, Wikimedia Commons (cropped)' },
+      tips: { brief: 'Technician checking a floor drain or treating a villa store room', alt: 'Four photos of the tips: a door frame checked for termites, a floor drain cover being closed, a crack sealed where the wall meets the patio, stock stored on shelves off the floor', src: '/assets/img/jobs/pest-control-mirdif-tips.webp' },
     },
   },
   {
@@ -348,8 +348,8 @@ const FIRST_COMMUNITIES: Community[] = [
     ],
     nearby: ['dubai-marina', 'jlt', 'al-barsha'],
     photos: {
-      intro: { brief: 'Palm Jumeirah frond villa or trunk apartments, technician or vehicle in front', alt: 'Prime Pest Control in palm jumeirah' },
-      tips: { brief: 'Technician inspecting a holiday home mattress or fitting a sea-view balcony net', alt: 'Pest control technician at work' },
+      intro: { brief: 'Palm Jumeirah frond villa or trunk apartments, technician or vehicle in front', src: '/assets/img/jobs/pest-control-palm-jumeirah-intro.webp', alt: 'Villas along a Palm Jumeirah frond with their private beach', credit: 'Photo: Diego Delso, CC BY-SA 3.0, Wikimedia Commons (cropped)' },
+      tips: { brief: 'Technician inspecting a holiday home mattress or fitting a sea-view balcony net', alt: 'Four photos of the tips: a mattress seam checked with a torch, irrigation kept away from the villa wall, an outdoor bin closed on the terrace, a fine bird net on a balcony', src: '/assets/img/jobs/pest-control-palm-jumeirah-tips.webp' },
     },
   },
   {
@@ -387,7 +387,7 @@ const FIRST_COMMUNITIES: Community[] = [
     nearby: ['jlt', 'dubai-marina', 'jvc'],
     photos: {
       intro: { brief: 'Discovery Gardens low-rise building and courtyard, technician at the entrance', alt: 'Prime Pest Control in discovery gardens' },
-      tips: { brief: 'Technician fitting a door sweep on a ground-floor flat garden door', alt: 'Pest control technician at work' },
+      tips: { brief: 'Technician fitting a door sweep on a ground-floor flat garden door', alt: 'Four photos of the tips: a door sweep being fitted, a floor drain cover being closed, an empty flat treated before move-in, a building garbage room being treated', src: '/assets/img/jobs/pest-control-discovery-gardens-tips.webp' },
     },
   },
 ];

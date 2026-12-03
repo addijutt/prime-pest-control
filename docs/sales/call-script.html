@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Call Script Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 10mm; }
+  :root { --navy:#0E1A35; --green:#16A34A; --orange:#FF7A00; --soft:#F1F5F2; --line:#D9E2DC; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--navy); font:400 12.5px/1.4 'Bricolage Grotesque', sans-serif; }
+  .page { width:190mm; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid var(--navy); padding-bottom:6px; margin-bottom:8px; }
+  h1 { margin:0; font-size:26px; font-weight:700; letter-spacing:-0.018em; }
+  .goal { font-size:13px; }
+  .goal b { color:var(--green); }
+  .label { font:500 10px 'JetBrains Mono', monospace; text-transform:uppercase; letter-spacing:.08em; color:var(--green); margin:0 0 4px; }
+  .steps { list-style:none; margin:0 0 10px; padding:0; }
+  .steps li { display:grid; grid-template-columns:28px 1fr; gap:8px; padding:4px 0; border-bottom:1px solid var(--line); }
+  .n { width:24px; height:24px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-weight:700; }
+  .say { font-size:14px; font-weight:600; }
+  .note { color:#4b5563; font-size:11.5px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .box { border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  .box.green { background:var(--soft); border-color:var(--green); }
+  .box.orange { border:2px solid var(--orange); }
+  .qa p { margin:0 0 5px; }
+  .qa b { display:block; }
+  .rescue { font-size:14.5px; font-weight:600; margin:0 0 4px; }
+  .notes { margin-top:10px; border:1px solid var(--navy); border-radius:10px; padding:8px 10px; }
+  .row { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:4px; }
+  .row div { border-bottom:1px solid #9ca3af; height:34px; font:500 9.5px 'JetBrains Mono', monospace; color:#6b7280; text-transform:uppercase; }
+  .ar { font-family: Tahoma, sans-serif; direction:rtl; text-align:right; font-size:14px; }
+  ul { margin:0; padding-left:16px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Phone Call Card</h1>
+    <div class="goal">Goal of every call: <b>pest + area + home size</b>, then move to WhatsApp.</div>
+  </header>
+
+  <p class="label">The call, step by step</p>
+  <ol class="steps">
+    <li><span class="n">1</span><div><div class="say">"Hello, Prime Pest Control. How can I help you?"</div><div class="note">Smile while you say it. Speak slowly. Slow sounds confident.</div></div></li>
+    <li><span class="n">2</span><div><div class="say">"Okay. Which pest is it?"</div><div class="note">Cockroaches, bed bugs, rats, pigeons...</div></div></li>
+    <li><span class="n">3</span><div><div class="say">"Which area are you in?"</div><div class="note">Marina, JVC, Al Barsha...</div></div></li>
+    <li><span class="n">4</span><div><div class="say">"Is it an apartment or a villa? How many bedrooms?"</div><div class="note">For a business: "What type of business is it?"</div></div></li>
+    <li><span class="n">5</span><div><div class="say">"Perfect. I will send you the price and all details on WhatsApp now, on this number. Is that okay?"</div><div class="note">Then send the price message (/roach, /bedbug...) within 2 minutes.</div></div></li>
+    <li><span class="n">6</span><div><div class="say">"Thank you for calling. Talk to you on WhatsApp."</div><div class="note">Done. You do not need to explain the treatment on the phone.</div></div></li>
+  </ol>
+
+  <div class="grid">
+    <div class="box orange">
+      <p class="label" style="color:var(--orange)">Mind goes blank? Say one of these</p>
+      <p class="rescue">"Let me check and send you the exact details on WhatsApp in 2 minutes."</p>
+      <p class="rescue">"Sorry, can you say that again, please?"</p>
+      <p class="rescue">"One moment, please."</p>
+      <p class="note">All three are normal and professional. Breathe, then go back to the steps.</p>
+    </div>
+
+    <div class="box green">
+      <p class="label">Arabic caller</p>
+      <p class="ar">أهلاً وسهلاً</p>
+      <p class="note">"Ahlan wa sahlan" = welcome</p>
+      <p class="say" style="font-size:13.5px;margin:4px 0">"Sorry, my Arabic is not good. Can we speak in English?"</p>
+      <p class="note">If not: "I will send you the details on WhatsApp." Then use /arabic.</p>
+      <p class="ar" style="margin-top:4px">شكراً</p>
+      <p class="note">"Shukran" = thank you</p>
+    </div>
+  </div>
+
+  <div class="box qa" style="margin-top:10px">
+    <p class="label">If they ask...</p>
+    <div class="grid">
+      <div>
+        <p><b>"How much is it?"</b>"It depends on the size. It starts from AED [price]. I will send you the exact price on WhatsApp."</p>
+        <p><b>"Can you come today?"</b>"Yes, we are open 24/7. Which time suits you?"</p>
+        <p><b>"Is it safe for kids and pets?"</b>"Yes. They stay out until it is dry, usually 2 to 4 hours."</p>
+      </div>
+      <div>
+        <p><b>"Are you licensed?"</b>"Yes, we are approved by Dubai Municipality."</p>
+        <p><b>"Is there a warranty?"</b>"Yes, 90 days. If they come back, we treat again for free."</p>
+        <p><b>Anything you don't know</b>"Good question. Let me check and send you the answer on WhatsApp."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:10px">
+    <div class="box">
+      <p class="label">Starting prices (apartment / villa)</p>
+      <ul>
+        <li>General: AED 199 / 449</li>
+        <li>Cockroach: AED 179 / 399</li>
+        <li>Bed bugs: AED 349 / 1,199</li>
+        <li>Rats and mice: AED 299 / 449</li>
+        <li>Pigeons: from AED 349, netting AED 8 per sq ft</li>
+        <li>Visit fee AED 50, deducted if they book</li>
+      </ul>
+    </div>
+    <div class="box">
+      <p class="label">Remember</p>
+      <ul>
+        <li>Simple English is fine. Dubai customers care about a fast answer and a clear price.</li>
+        <li>Missed a call? Send /missed on WhatsApp at once.</li>
+        <li>Never promise a price on the phone that is not on this card.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="notes">
+    <p class="label">Call notes</p>
+    <div class="row"><div>Name</div><div>Pest</div><div>Area</div><div>Apt / villa, beds</div><div>Day + time</div></div>
+  </div>
+</div>
+</body>
+</html>

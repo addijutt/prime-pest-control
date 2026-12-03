@@ -90,18 +90,29 @@ Send us a photo on WhatsApp and get a price in minutes.
     fbTags: '#PestControlDubai #DubaiHome #PrimePestControl',
     storyText: 'Story: add a "Link" sticker to ' + WA + ' with the text "WhatsApp us".' },
 
-  { id: '06', day: 'Fri 4 Dec', time: '7:30 pm', name: 'Pigeon-REEL', type: 'Reel (vertical video, 8 seconds)',
-    files: [[`${L}/03_Pigeon-before-after/03c_pigeon_reel.mp4`, 'reel_1080x1920.mp4']],
-    location: 'Jumeirah Lake Towers',
-    alt: 'Short video: a pigeon-dirty Dubai balcony wipes to the same balcony clean with a near-invisible net.',
-    caption: `Before → after. Same balcony, same view, no more pigeons. 🕊️
+  { id: '06', day: 'Fri 4 Dec', time: '7:30 pm', name: 'Pigeon-REEL', type: 'Reel (vertical video, 21.5 seconds, 60 fps, own soft music)',
+    // Built with: node scripts/make-reel.mjs social/reel-pigeon.html social/out/reel-pigeon-silent.mp4, then
+    // node scripts/make-music.mjs social/out/reel-pigeon-music.wav 21.5 "13.9:whoosh,15:bell" and ffmpeg to join them (see CLAUDE.md)
+    files: [[`${OUT}/reel-pigeon-music.mp4`, 'reel_1080x1920.mp4'], [`${OUT}/reel-pigeon-silent.mp4`, 'reel_no-music.mp4'], [`${OUT}/reel-cover/t17.60.jpg`, 'cover_after.jpg'], [`${OUT}/reel-cover/t2.90.jpg`, 'cover_hook.jpg']],
+    location: 'Dubai, United Arab Emirates',
+    alt: 'Short video: a Dubai balcony with pigeon droppings, twigs and a pigeon on the rail, then a fine net goes up and the same balcony is clean.',
+    caption: `Pigeons moved in. Rent-free. 🕊️
 
-Fine bird net from ceiling to railing, droppings cleaned and disinfected, long-term guarantee on the installation.
-📲 WhatsApp 055 304 5256 for a free quote`,
-    tags: '#BirdNettingDubai #PigeonControl #BeforeAndAfter #DubaiApartments #PrimePestControl',
+3 signs they are settling on your balcony:
+1. Droppings on the rail
+2. Twigs behind the planters (a nest is next)
+3. The same birds every morning
+
+The fix: clean and disinfect, then a fine net from ceiling to rail. You keep the view, they lose the spot. Long-term guarantee on the installation.
+
+Spotted 2 of the 3? Send us a balcony photo on WhatsApp and get the price in minutes.
+📲 055 304 5256
+
+How many pigeons visit your balcony? Tell us below 👇`,
+    tags: '#BirdNettingDubai #PigeonControl #DubaiBalcony #DubaiApartments #PrimePestControl',
     fbTags: '#BirdNettingDubai #PigeonControl #Dubai',
     storyText: 'Story: post the same video to your story (it is already story size).',
-    note: 'In the Instagram app add a calm trending sound at low volume. Choose the "after" frame as the cover. Tick "Also share to Facebook".' },
+    note: 'SOUND: the Reel already has our own soft music (no copyright problem). Optional: post reel_no-music.mp4 and add an Instagram trending sound instead. COVER: choose cover_after.jpg ("Same view. Zero pigeons.") from the camera roll. Tick "Also share to Facebook".' },
 
   { id: '07', day: 'Sat 5 Dec', time: '7:30 pm', name: 'Handled', type: 'Feed post (single image)',
     files: [[`${L}/06_Handled/06_handled_feed.png`, 'feed.png'], [`${L}/06_Handled/06_handled_story.png`, 'story_1080x1920.png']],

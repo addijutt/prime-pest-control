@@ -337,8 +337,8 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
     name: 'Bird Netting',
     title: 'Bird Netting and Balcony Pigeon Nets in Dubai',
     photos: {
-      intro: { brief: 'Finished balcony pigeon net on a Dubai tower, photographed from inside so the view through the net is clear', alt: 'Installed balcony bird net in a Dubai apartment' },
-      signs: { brief: 'Technician fixing the stainless steel cable frame and net clips on a balcony edge', alt: 'Technician installing bird netting on a balcony' },
+      intro: { brief: 'Finished balcony pigeon net on a Dubai tower, photographed from inside so the view through the net is clear', alt: 'Fine bird net fitted above the glass railing of a Dubai apartment balcony, with a clear view of Downtown through it', src: '/assets/img/jobs/bird-netting-dubai-intro.webp' },
+      signs: { brief: 'Technician fixing the stainless steel cable frame and net clips on a balcony edge', alt: 'Gloved hand fixing a clip on the stainless steel wire that holds a clear bird net under a balcony ceiling', src: '/assets/img/jobs/bird-netting-dubai-signs.webp' },
     },
     answer:
       `A pigeon net closes a balcony, terrace or recess so birds cannot get in, without blocking the view or air. In Dubai we use UV-stabilised HDPE netting that lasts for years in the sun, with 50 mm mesh for pigeons and smaller mesh for sparrows. Prices start from about ${aed('bird-net')} installed, after a free measurement.`,
