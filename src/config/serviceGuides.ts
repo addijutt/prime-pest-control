@@ -16,7 +16,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
     name: 'Pest Control',
     title: 'What to Expect From Pest Control in Dubai',
     photos: {
-      intro: { brief: 'Technician in uniform at the door of a Dubai apartment with a treatment kit, greeting a resident', alt: 'Gloved hands placing cockroach gel bait in a kitchen cabinet hinge with a torch', src: '/assets/img/jobs/home-intro.webp' },
+      intro: { brief: 'Technician in uniform at the door of a Dubai apartment with a treatment kit, greeting a resident', alt: 'Hands in black gloves placing a small dot of cockroach gel beside a kitchen cabinet hinge in a Dubai apartment', src: '/assets/img/jobs/home-intro.webp' },
       signs: { brief: 'Close-up of common signs: cockroach droppings in a kitchen hinge, bed bug spots on a mattress seam, termite mud tube on a wall (collage or one clear shot)', alt: 'German cockroaches, droppings and an egg case inside a kitchen sink cabinet', src: '/assets/img/jobs/home-signs.webp' },
     },
     answer:

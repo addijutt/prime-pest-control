@@ -491,7 +491,7 @@ export const PAGE_CONTENT: Record<string, PageContent> = {
         'Professional pigeon and dove removal from balconies, rooftops and AC units across Dubai',
         'Anti-pigeon netting installation for apartments, villas and commercial buildings',
         'Pigeon spikes on ledges, parapets, signs and solar panels in all communities',
-        'Pigeon gel and visual deterrents for ongoing, maintenance-free protection',
+        'Pigeon gel and visual deterrents for spots where nets or spikes cannot go',
         'Full clean-up of pigeon droppings and nesting materials. Safe and hygienic.',
       ],
     },
