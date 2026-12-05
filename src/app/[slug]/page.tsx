@@ -183,6 +183,7 @@ export default async function SlugPage({
             answer={guide.answer}
             body={guide.body}
             photo={guide.photos.intro}
+            video={guide.introVideo}
           />
           <PriceBandSection title={`${guide.name} Prices in Dubai`} keys={guide.priceKeys} />
           {guide.signs?.length ? (

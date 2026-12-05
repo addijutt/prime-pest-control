@@ -80,6 +80,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
       intro: { brief: 'Technician applying gel bait inside a kitchen cabinet hinge in a Dubai apartment, close-up of the bait gun', alt: 'Gloved hands placing cockroach gel bait in the gap between the countertop and wall tiles beside a cooker', src: '/assets/img/jobs/cockroach-control-dubai-intro.webp' },
       signs: { brief: 'Cockroach droppings and an egg case behind a fridge or in a cabinet corner, real job photo', alt: 'German cockroach, droppings and egg cases in the floor corner behind a fridge', src: '/assets/img/jobs/cockroach-control-dubai-signs.webp' },
     },
+    introVideo: { src: '/assets/video/cockroach-real-jobs.mp4', poster: '/assets/video/cockroach-real-jobs-poster.jpg', alt: 'Real job by our team: cockroaches under a drain cover, then the chamber, cracks, pipe gaps and cover edges treated', label: 'Real job · Dubai' },
     answer:
       'Most cockroach problems in Dubai apartments are German cockroaches living in the kitchen and bathroom, and they are treated with gel bait in cracks and hinges, not by spraying the room. One visit clears most homes, but heavy infestations need a second visit after 2–3 weeks to kill the young that hatch from eggs.',
     body: [
@@ -338,6 +339,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
       intro: { brief: 'Clean apartment tower balcony with a pigeon net fitted (after photo)', alt: 'Apartment tower balcony closed with a fine pigeon net, view of the neighbouring towers', src: '/assets/img/jobs/pigeon-control-dubai-intro.webp' },
       signs: { brief: 'Pigeon nest and droppings in the corner of an apartment balcony, on the ledge or behind a planter', alt: 'Pigeon, nest and droppings behind an outdoor AC unit on an apartment balcony', src: '/assets/img/jobs/pigeon-control-dubai-signs.webp' },
     },
+    introVideo: { src: '/assets/video/pigeon-real-jobs.mp4', poster: '/assets/video/pigeon-real-jobs-poster.jpg', alt: 'Real job by our team: a villa roof full of pigeon droppings and nests, then covered with bird netting fixed along every edge', label: 'Real job · Dubai' },
     answer:
       'Pigeons in Dubai nest on balcony ledges and in corners, in window recesses, behind villa AC units and on solar panels. The lasting fix is to make the spot unusable: clean and disinfect the droppings, remove the nest, then fit netting, spikes or wire so they cannot land or nest there again. Feeding or scaring them does not work for long.',
     body: [
@@ -538,6 +540,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
       intro: { brief: 'Technician treating the garden perimeter of a Dubai villa, villa facade and planting visible', alt: 'Gloved hands spraying a perimeter band along a modern villa wall by the garden and pool', src: '/assets/img/jobs/villa-pest-control-dubai-intro.webp' },
       signs: { brief: 'Walk-round of a villa: technician checking a door frame, garden irrigation line and boundary wall', alt: 'Drip irrigation against a villa wall with a damp patch and an open pipe gap', src: '/assets/img/jobs/villa-pest-control-dubai-signs.webp' },
     },
+    introVideo: { src: '/assets/video/villa-real-jobs.mp4', poster: '/assets/video/villa-real-jobs-poster.jpg', alt: 'Real villa job by our team: barrier spray along the walls, garden beds, the green wall, outdoor furniture and drains', label: 'Real job · Dubai' },
     answer:
       'A villa in Dubai needs more than an indoor spray: the garden, irrigation, drains, roof and boundary walls are where most pests start. A full villa treatment covers inside, the perimeter and the garden, and many owners choose an annual contract with quarterly visits.',
     body: [
