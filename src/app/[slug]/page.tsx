@@ -191,6 +191,7 @@ export default async function SlugPage({
               title={guide.signsTitle ?? 'Signs to Look For'}
               items={guide.signs}
               photo={guide.photos.signs}
+              signPhotos={guide.signPhotos}
             />
           ) : null}
         </>

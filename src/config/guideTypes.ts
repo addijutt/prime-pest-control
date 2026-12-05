@@ -4,6 +4,9 @@ import type { PhotoBrief } from '../components/ui/ImagePlaceholder';
 
 export type GuideLink = { label: string; href: string };
 
+/** Photo for one sign, with the pest name shown as a label on the photo */
+export type SignPhoto = { pest: string; src: string; alt: string };
+
 /**
  * Unique, Dubai-specific content for a service page. It is rendered as several sections in the
  * site's own patterns (see ServiceGuideSection.tsx). Headings: Title Case, no colons.
@@ -23,6 +26,9 @@ export type ServiceGuide = {
   /** Small label above the signs section; default "Know the Signs" */
   signsEyebrow?: string;
   signs?: string[];
+  /** Photos of the signs that can be seen (same order as `signs`, skip a smell). With 3 to 5 the single photo becomes a
+   *  photo plate next to the checklist. */
+  signPhotos?: SignPhoto[];
   /** Treatment steps, in order (shown in the dark "How it works" block) */
   steps: { title: string; text: string }[];
   safety: string[];

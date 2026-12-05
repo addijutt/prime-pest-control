@@ -33,6 +33,13 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
       'Scratching in the false ceiling, chewed cables or droppings in the store room (rodents).',
       'Pigeons nesting on balcony ledges or roofs, or droppings on the balcony.',
     ],
+    signPhotos: [
+      { pest: 'Cockroaches', src: '/assets/img/jobs/home-signs.webp', alt: 'German cockroaches, droppings and an egg case inside a kitchen sink cabinet' },
+      { pest: 'Bed bugs', src: '/assets/img/jobs/bed-bug-treatment-dubai-signs.webp', alt: 'Bed bug, shed skins and dark spots along a mattress seam' },
+      { pest: 'Termites', src: '/assets/img/jobs/termite-control-signs.webp', alt: 'Termite mud tube running up a wall next to a wooden door frame' },
+      { pest: 'Rats & mice', src: '/assets/img/jobs/rodent-control-signs.webp', alt: 'Chewed electrical cable, rodent droppings and a torn snack packet in a store room' },
+      { pest: 'Pigeons', src: '/assets/img/jobs/pigeon-control-dubai-signs-nest-crop.webp', alt: 'Scruffy pigeon nest of twigs, dry grass and feathers with droppings in a balcony corner' },
+    ],
     steps: [
       { title: 'Tell us what you see', text: 'A photo or short description on WhatsApp is enough to identify most pests and give a starting price.' },
       { title: 'Inspection', text: 'The technician finds where the pests live, how they get in and what attracts them before treating.' },
@@ -77,6 +84,13 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
       'Brown egg cases (about 8 mm) behind the fridge, in cabinet corners or under the sink.',
       'A musty, oily smell in kitchen cupboards.',
       'Large cockroaches near floor drains or in the bathroom at night (American cockroaches from the drains).',
+    ],
+    // one photo per visible sign (the smell has none)
+    signPhotos: [
+      { pest: 'Seen in daylight', src: '/assets/img/jobs/cockroach-control-dubai-signs-day.webp', alt: 'German cockroach walking across a white quartz kitchen countertop in daylight, next to a kettle and a fruit bowl' },
+      { pest: 'Droppings', src: '/assets/img/jobs/home-signs.webp', alt: 'Cockroach droppings like black pepper around a kitchen cabinet hinge, with German cockroaches and an egg case' },
+      { pest: 'Egg cases', src: '/assets/img/jobs/cockroach-control-dubai-signs.webp', alt: 'German cockroach, droppings and brown egg cases in the floor corner behind a fridge' },
+      { pest: 'From the drain', src: '/assets/img/jobs/cockroach-control-dubai-signs-drain.webp', alt: 'Large American cockroach climbing out of a stainless steel floor drain in a bathroom at night' },
     ],
     steps: [
       { title: 'Find the species and the harbourage', text: 'German or American cockroach, and where they breed: kitchen hinges, appliance motors, drains or the AC closet.' },
@@ -126,6 +140,13 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
       'Live bugs that are flat, brown and about the size of an apple seed.',
       'A sweet, musty smell in heavy infestations.',
     ],
+    // one photo per visible sign (the smell has none); same photos as the "5 signs" Instagram carousel
+    signPhotos: [
+      { pest: 'Bites', src: '/assets/img/jobs/bed-bug-treatment-dubai-signs-bites.webp', alt: 'Three red bed bug bites in a line on a forearm' },
+      { pest: 'Spots', src: '/assets/img/jobs/bed-bug-treatment-dubai-signs-spots.webp', alt: 'Small rusty and dark bed bug spots along a white mattress seam' },
+      { pest: 'Shed skins', src: '/assets/img/jobs/bed-bug-treatment-dubai-signs-skins.webp', alt: 'Pale bed bug shed skins tucked into the seam of a grey upholstered headboard' },
+      { pest: 'Live bug', src: '/assets/img/jobs/bed-bug-treatment-dubai-signs-bug.webp', alt: 'Flat brown bed bug next to an apple seed of the same size on a white sheet' },
+    ],
     steps: [
       { title: 'Inspection of beds and furniture', text: 'Mattresses, frames, headboards, sofas, curtains and skirting boards, to find every hiding place.' },
       { title: 'Preparation list', text: 'We send you a checklist to hot wash and dry bedding and clothes, bag them and clear under beds.' },
@@ -171,6 +192,13 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
       'Bubbling paint or small holes in wood with soil in them.',
       'Swarms of winged termites near lights, often after rain, and discarded wings on window sills.',
       'Doors and windows that suddenly stick.',
+    ],
+    // one photo per visible sign (sticking doors has none)
+    signPhotos: [
+      { pest: 'Mud tubes', src: '/assets/img/jobs/termite-control-signs.webp', alt: 'Termite mud tube running up a wall next to a wooden door frame' },
+      { pest: 'Hollow door frame', src: '/assets/img/jobs/termite-control-signs-frame.webp', alt: 'Gloved finger pressing into a painted door frame that has crumbled to show hollow termite tunnels inside' },
+      { pest: 'Bubbling paint', src: '/assets/img/jobs/termite-control-signs-paint.webp', alt: 'Bubbled and cracked paint above a skirting tile with soil showing through, and small holes in the wall' },
+      { pest: 'Wings on the sill', src: '/assets/img/jobs/termite-control-signs-wings.webp', alt: 'Discarded termite wings and two winged termites on a white marble window sill' },
     ],
     steps: [
       { title: 'Inspection', text: 'We map mud tubes, damaged wood and moisture around the villa, inside and in the garden, and give you written findings.' },
@@ -263,6 +291,13 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
       'Greasy dark marks along walls and pipes where they run.',
       'Burrows in the garden or near the boundary wall.',
     ],
+    // photos from the rats Instagram carousel; burrows has none yet
+    signPhotos: [
+      { pest: 'Sounds in the ceiling', src: '/assets/img/jobs/rodent-control-signs-ceiling.webp', alt: 'Torch beam on an open false ceiling hatch in a villa corridor at night' },
+      { pest: 'Droppings', src: '/assets/img/jobs/rodent-control-signs-droppings.webp', alt: 'Rat droppings on a pantry shelf next to a torn pasta packet' },
+      { pest: 'Chewed cables', src: '/assets/img/jobs/rodent-control-signs-cable.webp', alt: 'Electrical cable chewed through to the copper wire above a false ceiling' },
+      { pest: 'Greasy rub marks', src: '/assets/img/jobs/rodent-control-signs-rubmarks.webp', alt: 'Dark greasy rub marks along the bottom of a store room wall where rats run' },
+    ],
     steps: [
       { title: 'Inspection', text: 'We find the species, where they nest and every entry point, inside and outside.' },
       { title: 'Traps and bait stations', text: 'Traps inside the home, and tamper-resistant, locked bait stations outside and in service areas.' },
@@ -306,6 +341,14 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
       'Twigs and nests in balcony corners, planters or behind villa AC units.',
       'Cooing early in the morning and birds landing on the same ledge every day.',
       'AC condensate drain blocked by droppings and feathers.',
+    ],
+    // balcony + nest are ChatGPT stand-ins (calm crops, never called a real job); the two roof photos are
+    // frames from a real villa roof job video (24 Nov 2026)
+    signPhotos: [
+      { pest: 'Droppings on the balcony', src: '/assets/img/jobs/pigeon-control-dubai-signs-balcony.webp', alt: 'Tower balcony with pigeon droppings on the railing ledge, twigs behind a planter and a pigeon on the rail' },
+      { pest: 'Nest in the corner', src: '/assets/img/jobs/pigeon-control-dubai-signs-nest-crop.webp', alt: 'Scruffy pigeon nest of twigs, dry grass and feathers with droppings in a balcony corner' },
+      { pest: 'Droppings on a villa roof', src: '/assets/img/jobs/pigeon-control-dubai-signs-roof-wall.webp', alt: 'Pigeon droppings piled along the wall and around the pipes of a Dubai villa roof' },
+      { pest: 'Droppings around roof pipes', src: '/assets/img/jobs/pigeon-control-dubai-signs-roof-pipes.webp', alt: 'Pigeon droppings and nest debris around the pipes and supports on a villa roof' },
     ],
     steps: [
       { title: 'Survey', text: 'We find where they land, roost and nest and recommend the right method for each spot.' },
@@ -434,7 +477,7 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
     name: 'Tick Control',
     title: 'Tick Control in Dubai',
     photos: {
-      intro: { brief: 'Technician treating garden borders and patio cracks of a ground-floor flat or villa with a dog kennel', alt: 'Technician treating a garden for ticks in Dubai' },
+      intro: { brief: 'Technician treating garden borders and patio cracks of a ground-floor flat or villa with a dog kennel', alt: 'Gloved hands spraying tick treatment into the edge of a villa garden bed and patio tiles next to a wooden dog kennel', src: '/assets/img/jobs/tick-control-dubai-intro.webp' },
       signs: { brief: 'Brown dog ticks in a wall crack or on a door frame, close-up', alt: 'Brown dog ticks in a wall crack' },
     },
     answer:
@@ -448,6 +491,12 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
       'Ticks climbing walls, curtains or door frames, often near where the dog sleeps.',
       'Ticks in cracks of the patio, garden wall or kennel.',
       'Clusters of tiny larvae near skirting boards after a few weeks.',
+    ],
+    // larvae clusters have no photo
+    signPhotos: [
+      { pest: 'On the dog', src: '/assets/img/tips/dog-tick-check.webp', alt: 'Resident checking inside a dog\'s ear for ticks on a villa terrace' },
+      { pest: 'On the door frame', src: '/assets/img/jobs/tick-control-dubai-signs-frame.webp', alt: 'Small brown dog ticks climbing a white door frame next to a dog bed' },
+      { pest: 'In patio cracks', src: '/assets/img/jobs/tick-control-dubai-signs-patio.webp', alt: 'Brown dog ticks in the gap between patio tiles and a villa garden wall' },
     ],
     steps: [
       { title: 'Inspection', text: 'Where the dog sleeps, rests and walks, including cracks, skirting, kennels, garden borders and walls.' },

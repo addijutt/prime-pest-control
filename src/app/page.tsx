@@ -59,7 +59,7 @@ export default function HomePage() {
           <GuideIntroSection eyebrow="Pest Control Dubai" title={guide.title} answer={guide.answer} body={guide.body} photo={guide.photos.intro} />
           <PriceBandSection title="Pest Control Prices in Dubai" keys={guide.priceKeys} />
           {guide.signs?.length ? (
-            <SignsSection eyebrow="Know the Signs" title={guide.signsTitle ?? 'When to Call Us'} items={guide.signs} photo={guide.photos.signs} />
+            <SignsSection eyebrow="Know the Signs" title={guide.signsTitle ?? 'When to Call Us'} items={guide.signs} photo={guide.photos.signs} signPhotos={guide.signPhotos} />
           ) : null}
         </>
       ) : null}

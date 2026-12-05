@@ -9,8 +9,7 @@ import { PRICES, SERVICE_TERMS, heroPriceText, priceText, warrantyText, type Pri
 import { getPageContent } from '../../config/pageContent';
 import { pestAssetPaths } from '../../config/pageContentHelpers';
 import { getServiceGuide } from '../../config/serviceGuides';
-import type { GuideLink } from '../../config/guideTypes';
-import { noBreakPhone } from '../../utils/formatPhone';
+import type { GuideLink, SignPhoto } from '../../config/guideTypes';import { noBreakPhone } from '../../utils/formatPhone';
 
 // Building blocks for the long-form service and community content. They reuse the site's own
 // patterns (SplitSection, CheckmarkList, PillCta, grey band) so new pages look like the rest of the site.
@@ -106,13 +105,32 @@ export const PriceBandSection: React.FC<{ title: string; keys: PriceKey[] }> = (
   </div>
 );
 
-/** 3. Signs (or "who it's for"): reversed split, checklist + photo */
-export const SignsSection: React.FC<{ eyebrow: string; title: string; items: string[]; photo: PhotoBrief }> = ({
-  eyebrow,
-  title,
-  items,
-  photo,
-}) => (
+/** Editorial photo plate of the signs: one lead photo + a strip of the rest (2 to 4), joined as one block with small
+ *  numbers (like a printed field guide). No shadows, pills or hover effects. */
+function SignsCollage({ photos }: { photos: SignPhoto[] }) {
+  const n = (i: number) => String(i + 1).padStart(2, '0');
+  return (
+    <figure className="signs-plate">
+      <ul className="signs-plate__grid" style={{ '--strip': photos.length - 1 } as React.CSSProperties}>
+        {photos.map((p, i) => (
+          <li key={p.src} className="signs-plate__cell">
+            <img src={p.src} alt={p.alt} width={1200} height={900} loading="lazy" />
+            <span className="signs-plate__num" aria-hidden="true">{n(i)}</span>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  );
+}
+
+/** 3. Signs (or "who it's for"): reversed split, checklist + photo (or a photo plate when 3 to 5 signs have a photo; a smell or sound has none) */
+export const SignsSection: React.FC<{
+  eyebrow: string;
+  title: string;
+  items: string[];
+  photo: PhotoBrief;
+  signPhotos?: SignPhoto[];
+}> = ({ eyebrow, title, items, photo, signPhotos }) => (
   <SplitSection
     className="guide-signs-section"
     reversed
@@ -120,7 +138,9 @@ export const SignsSection: React.FC<{ eyebrow: string; title: string; items: str
     title={title}
     body={<CheckmarkList items={items} />}
     cta={<WhatsAppCta label="Not sure? Send Us a Photo:" />}
-    media={<ImagePlaceholder photo={photo} fallbackIndex={1} />}
+    media={
+      signPhotos && signPhotos.length >= 3 && signPhotos.length <= 5 ? <SignsCollage photos={signPhotos} /> : <ImagePlaceholder photo={photo} fallbackIndex={1} />
+    }
   />
 );
 
@@ -141,20 +161,18 @@ function relatedCards(links: GuideLink[]) {
 export const RelatedLinks: React.FC<{ title: string; links: GuideLink[] }> = ({ title, links }) => (
   <nav className="related-links" aria-label={title}>
     <h3 className="related-links__title">{title}</h3>
-    <ul>
+    <ul className={links.length % 3 === 0 ? 'related-links__list--3' : undefined}>
       {relatedCards(links).map((l) => (
         <li key={l.href}>
           <Link href={l.href} className="related-card">
-            <span className="related-card__pic" aria-hidden="true">
-              {l.img ? (
+            {l.img ? (
+              <span className="related-card__pic" aria-hidden="true">
                 <img src={l.img} alt="" width={150} height={150} loading="lazy" decoding="async" />
-              ) : (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" /></svg>
-              )}
-            </span>
+              </span>
+            ) : null}
             <span className="related-card__text">
               <strong>{l.label}</strong>
-              <small>{l.price ?? 'Local tips and prices'}</small>
+              {l.price ? <small>{l.price}</small> : null}
             </span>
             <span className="related-card__arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -166,29 +184,15 @@ export const RelatedLinks: React.FC<{ title: string; links: GuideLink[] }> = ({ 
   </nav>
 );
 
-/* Safety icons (24 x 24 line icons, Feather-style), picked from the wording of each safety point */
-const SAFETY_ICONS: { match: RegExp; path: React.ReactNode }[] = [
-  { match: /fogging|smoke|phosphide|banned|no poison|no glue|not harmed|never block/i,
-    path: <><circle cx="12" cy="12" r="9" /><path d="m5.7 5.7 12.6 12.6" /></> },
-  { match: /approved|licen|label|data sheets|municipality/i,
-    path: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></> },
-  { match: /hours?\b|same (day|night)|aired|until (dry|surfaces)/i,
-    path: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></> },
-  { match: /mask|gloves|protective|tongs/i,
-    path: <><path d="M7 11V6a2 2 0 0 1 4 0v5" /><path d="M11 10V4a2 2 0 0 1 4 0v6" /><path d="M15 10V6a2 2 0 0 1 4 0v8a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.5L3.5 15a2 2 0 0 1 3.4-2L8 14" /></> },
-  { match: /child|pets?\b|kids|fish|neighbours/i,
-    path: <><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /><path d="M12 18s-3-1.8-3-4a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 2.2-3 4-3 4z" /></> },
+/* Short label per safety point, picked from its wording (shown as the bold left column of each row) */
+const SAFETY_LABELS: { match: RegExp; label: string }[] = [
+  { match: /fogging|smoke|phosphide|banned|no poison|no glue|not harmed|never block/i, label: 'Never used' },
+  { match: /approved|licen|label|data sheets|municipality/i, label: 'Approved only' },
+  { match: /hours?\b|same (day|night)|aired|until (dry|surfaces)/i, label: 'Time away' },
+  { match: /mask|gloves|protective|tongs/i, label: 'Protection' },
+  { match: /child|pets?\b|kids|fish|neighbours/i, label: 'Kids & pets' },
 ];
-const CHECK_ICON = <path d="m5 12.5 4.5 4.5L19 7.5" />;
-
-function SafetyIcon({ text }: { text: string }) {
-  const icon = SAFETY_ICONS.find((i) => i.match.test(text))?.path ?? CHECK_ICON;
-  return (
-    <span className="safety-v3__icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{icon}</svg>
-    </span>
-  );
-}
+const safetyLabel = (text: string) => SAFETY_LABELS.find((l) => l.match.test(text))?.label ?? 'Our standard';
 
 /** "...out of the room for 1–4 hours..." -> "1–4", shown as a badge on the family photo */
 function awayTime(safety: string[]): string | null {
@@ -202,7 +206,9 @@ function awayTime(safety: string[]): string | null {
 /** One reassuring photo for every page: a child and a pet relaxed at home (ChatGPT stand-in, see docs/photo-prompts.md) */
 const SAFETY_PHOTO = { src: '/assets/img/safety/family-pets-safe.webp', alt: 'Girl laughing and hugging a golden retriever on the rug while her mother smiles from the sofa in a bright Dubai Marina apartment' };
 
-/** 4. Safety + prevention: family photo with trust badges (ad style) next to the safety points and prevention tips */
+/** 4. Safety + prevention (v4, 5 Dec 2026, editorial): square family photo with the message set on it, safety
+ *  points as hairline rows with a short bold label, prevention tips as one numbered row underneath.
+ *  No icon tiles, chips, badges or shadows (owner: v3 looked big and generic). */
 export const SafetySection: React.FC<{
   safety: string[];
   prevention: string[];
@@ -211,51 +217,41 @@ export const SafetySection: React.FC<{
   const hours = awayTime(safety);
   return (
     <SectionContainer className="guide-safety-section">
-      <div className="safety-v3">
-        <figure className="safety-v3__visual">
+      <div className="safety-v4">
+        <figure className="safety-v4__visual">
           <img src={SAFETY_PHOTO.src} alt={SAFETY_PHOTO.alt} width={1080} height={1350} loading="lazy" decoding="async" />
-          <span className="safety-v3__badge safety-v3__badge--top">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8.2 3.2 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.8 0 6 3.7 4.5 7.2C19.5 16.4 12 21 12 21z" /></svg>
-            100% satisfaction guarantee
-          </span>
-          <figcaption className="safety-v3__card">
-            <span className="safety-v3__card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
-            </span>
-            <span>
-              <strong>Safe for kids &amp; pets</strong>
-              <small>{hours ? `Back in the room in ${hours} hours. We tell you exactly when.` : 'We tell you exactly when it is safe to go back in.'}</small>
+          <figcaption className="safety-v4__caption">
+            <span className="safety-v4__kicker">Safe for kids &amp; pets</span>
+            <span className="safety-v4__line">
+              {hours ? `Back in the room in ${hours} hours. We tell you exactly when.` : 'We tell you exactly when it is safe to go back in.'}
             </span>
           </figcaption>
         </figure>
-        <div className="safety-v3__content">
+        <div className="safety-v4__content">
           <p className="theme-split__eyebrow">Safety &amp; Prevention</p>
           <h2 className="theme-split__title">
             <span className="theme-heading-accent">Safe for Your Family,</span> Hard for Pests
           </h2>
-          <ul className="safety-v3__list">
+          <dl className="safety-v4__rows">
             {safety.map((s) => (
-              <li key={s}>
-                <SafetyIcon text={s} />
-                <span>{s}</span>
-              </li>
+              <div key={s} className="safety-v4__row">
+                <dt>{safetyLabel(s)}</dt>
+                <dd>{s}</dd>
+              </div>
             ))}
-          </ul>
-          <ul className="safety-v3__chips" aria-label="Our standards">
-            <li>Dubai Municipality approved</li>
-            <li>No fogging indoors</li>
-            <li>Child &amp; pet advice</li>
-          </ul>
-          <h3 className="safety-v3__h3">How to Keep Them Out</h3>
-          <ol className="safety-v3__tips">
-            {prevention.map((t, i) => (
-              <li key={t}>
-                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                {t}
-              </li>
-            ))}
-          </ol>
+          </dl>
         </div>
+      </div>
+      <div className="safety-v4__tips">
+        <h3>How to Keep Them Out</h3>
+        <ol>
+          {prevention.map((t, i) => (
+            <li key={t}>
+              <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              {t}
+            </li>
+          ))}
+        </ol>
       </div>
       {related?.length ? <RelatedLinks title="Related Services" links={related} /> : null}
     </SectionContainer>

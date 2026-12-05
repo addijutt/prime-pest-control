@@ -162,6 +162,11 @@ export const MORE_GUIDES: Record<string, ServiceGuide> = {
       'Ants coming out of sockets, pipe gaps or cracks.',
       'Small soil mounds between garden paving or along villa walls.',
     ],
+    signPhotos: [
+      { pest: 'Trails to food', src: '/assets/img/jobs/ant-control-dubai-signs.webp', alt: 'Trail of small ants from a gap at the wall tiles to spilled sugar on a white kitchen countertop' },
+      { pest: 'From the socket', src: '/assets/img/jobs/ant-control-dubai-signs-socket.webp', alt: 'Trail of tiny ants coming out of the gap around a 3-pin wall socket and running down to the skirting' },
+      { pest: 'Soil mounds', src: '/assets/img/jobs/ant-control-dubai-signs-mounds.webp', alt: 'Small mounds of soil pushed up by ants in the joints of villa garden paving along the wall' },
+    ],
     steps: [
       { title: 'Identify the ant', text: 'Indoor nesting ant or garden ant, and where the trails lead.' },
       { title: 'Baits on the trails', text: 'Slow-acting gel or granular bait that workers carry back to the colony.' },
@@ -204,6 +209,13 @@ export const MORE_GUIDES: Record<string, ServiceGuide> = {
       'Mosquitoes resting on shaded walls, under furniture or in dense planting.',
       'Small wriggling larvae in plant saucers, buckets or water features.',
       'More mosquitoes after rain or heavy irrigation.',
+    ],
+    // breeding water after rain (photos from the mosquito Instagram carousel); bites and resting adults have none
+    signPhotos: [
+      { pest: 'After rain', src: '/assets/img/jobs/mosquito-control-dubai-signs-rain.webp', alt: 'Wet villa terrace and garden after rain, with puddles on the tiles where mosquitoes can breed' },
+      { pest: 'Larvae', src: '/assets/img/jobs/mosquito-control-dubai-signs.webp', alt: 'Mosquito larvae and pupae in standing water in a plant saucer' },
+      { pest: 'Pool cover water', src: '/assets/img/jobs/mosquito-control-dubai-signs-poolcover.webp', alt: 'Rainwater lying on a grey pool cover in a villa garden' },
+      { pest: 'AC drip', src: '/assets/img/jobs/mosquito-control-dubai-signs-acdrip.webp', alt: 'Villa AC condensate pipe dripping into a puddle at the base of the wall' },
     ],
     steps: [
       { title: 'Breeding survey', text: 'Every place water collects: saucers, covers, drains, ponds, AC drip trays.' },
