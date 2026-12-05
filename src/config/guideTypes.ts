@@ -35,6 +35,8 @@ export type ServiceGuide = {
   prevention: string[];
   related?: GuideLink[];
   photos: { intro: PhotoBrief; signs: PhotoBrief };
+  /** Short silent loop of real job footage shown instead of the intro photo (the photo becomes its poster frame) */
+  introVideo?: { src: string; poster: string; alt: string; label: string };
 };
 
 export type CommunityPest = { pest: string; why: string; href: string };

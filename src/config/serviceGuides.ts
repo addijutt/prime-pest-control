@@ -16,8 +16,16 @@ export const SERVICE_GUIDES: Record<string, ServiceGuide> = {
     name: 'Pest Control',
     title: 'What to Expect From Pest Control in Dubai',
     photos: {
-      intro: { brief: 'Technician in uniform at the door of a Dubai apartment with a treatment kit, greeting a resident', alt: 'Hands in black gloves placing a small dot of cockroach gel beside a kitchen cabinet hinge in a Dubai apartment', src: '/assets/img/jobs/home-intro.webp' },
+      intro: { brief: 'Technician in uniform at the door of a Dubai apartment with a treatment kit, greeting a resident', alt: 'Our technician spraying a pest barrier along the wall of a Dubai villa, next to the pool', src: '/assets/img/jobs/home-intro.webp' },
       signs: { brief: 'Close-up of common signs: cockroach droppings in a kitchen hinge, bed bug spots on a mattress seam, termite mud tube on a wall (collage or one clear shot)', alt: 'German cockroaches, droppings and an egg case inside a kitchen sink cabinet', src: '/assets/img/jobs/home-signs.webp' },
+    },
+    // Real job footage (Nov and Dec 2026), in the order of the text: drain chamber in a building, villa wall barrier,
+    // garden beds, termite damage. Built from Desktop/PPC/job-data with ffmpeg (480 x 600, 11 s, no sound).
+    introVideo: {
+      src: '/assets/video/home-real-jobs.mp4',
+      poster: '/assets/video/home-real-jobs-poster.jpg',
+      alt: 'Real jobs by our team: treating a drain chamber, spraying a barrier along a villa wall and garden beds, and termite damage found in a wall corner',
+      label: 'Real jobs · Dubai',
     },
     answer:
       `Pest control in Dubai usually starts from about ${aed('general-apartment')} for a studio or 1-bedroom apartment and ${aed('general-villa')} for a villa. Cockroaches, bed bugs, ants, rodents and termites are the most common call-outs, and most jobs are done in one visit. Bed bugs and heavy cockroach problems need a follow-up.`,

@@ -5312,6 +5312,42 @@ button:active {
   align-items: center;
 }
 
+/* Real job footage loop (homepage intro): portrait phone video, small white label, no controls or shadow */
+.job-video {
+  position: relative;
+  width: min(100%, 440px);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0e1a35;
+}
+
+.job-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.job-video__label {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 767px) {
+  .job-video {
+    border-radius: 16px;
+  }
+}
+
 /* Photo slots: real photo, team-photo fallback (live) or labelled placeholder (preview) */
 .photo-slot__img {
   aspect-ratio: 4 / 3;

@@ -56,7 +56,7 @@ export default function HomePage() {
       <WhatWeDoSection content={pageContent?.expertise} />
       {guide ? (
         <>
-          <GuideIntroSection eyebrow="Pest Control Dubai" title={guide.title} answer={guide.answer} body={guide.body} photo={guide.photos.intro} />
+          <GuideIntroSection eyebrow="Pest Control Dubai" title={guide.title} answer={guide.answer} body={guide.body} photo={guide.photos.intro} video={guide.introVideo} />
           <PriceBandSection title="Pest Control Prices in Dubai" keys={guide.priceKeys} />
           {guide.signs?.length ? (
             <SignsSection eyebrow="Know the Signs" title={guide.signsTitle ?? 'When to Call Us'} items={guide.signs} photo={guide.photos.signs} signPhotos={guide.signPhotos} />

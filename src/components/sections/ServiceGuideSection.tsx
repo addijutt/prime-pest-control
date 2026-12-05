@@ -9,7 +9,9 @@ import { PRICES, SERVICE_TERMS, heroPriceText, priceText, warrantyText, type Pri
 import { getPageContent } from '../../config/pageContent';
 import { pestAssetPaths } from '../../config/pageContentHelpers';
 import { getServiceGuide } from '../../config/serviceGuides';
-import type { GuideLink, SignPhoto } from '../../config/guideTypes';import { noBreakPhone } from '../../utils/formatPhone';
+import JobVideo, { type JobVideoSrc } from '../ui/JobVideo';
+import type { GuideLink, SignPhoto } from '../../config/guideTypes';
+import { noBreakPhone } from '../../utils/formatPhone';
 
 // Building blocks for the long-form service and community content. They reuse the site's own
 // patterns (SplitSection, CheckmarkList, PillCta, grey band) so new pages look like the rest of the site.
@@ -43,7 +45,8 @@ export const GuideIntroSection: React.FC<{
   answer: string;
   body: string[];
   photo: PhotoBrief;
-}> = ({ eyebrow, title, answer, body, photo }) => (
+  video?: JobVideoSrc;
+}> = ({ eyebrow, title, answer, body, photo, video }) => (
   <SplitSection
     className="guide-intro-section"
     id="guide"
@@ -57,7 +60,7 @@ export const GuideIntroSection: React.FC<{
         ))}
       </div>
     }
-    media={<ImagePlaceholder photo={photo} fallbackIndex={0} />}
+    media={video ? <JobVideo video={video} /> : <ImagePlaceholder photo={photo} fallbackIndex={0} />}
   />
 );
 
